@@ -141,7 +141,11 @@ export function MovieSuggestions() {
               </span>
               <span className="listed-title">{film.title}</span>
               {film.suggestedBy && (
-                <small className="movie-credit">By {film.suggestedBy}</small>
+                <small className="movie-credit">
+                  {film.suggestedBy === "Russel"
+                    ? "Someone told me"
+                    : `By ${film.suggestedBy}`}
+                </small>
               )}
             </li>
           ))}

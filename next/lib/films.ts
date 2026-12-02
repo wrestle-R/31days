@@ -3,8 +3,8 @@ export type ListedFilm = Film & { suggestedBy: string | null };
 export const suggesterNameLimit = 40;
 
 export const watchlist: { title: string; suggestedBy?: string }[] = [
-  { title: "27 Dresses", suggestedBy: "Russel" },
-  { title: "Crazy Rich Asians", suggestedBy: "Russel" },
+  { title: "27 Dresses", suggestedBy: "Gavin" },
+  { title: "Crazy Rich Asians", suggestedBy: "Mayank" },
   { title: "Before Midnight", suggestedBy: "Russel" },
   { title: "When Harry Met Sally...", suggestedBy: "Mayank" },
   { title: "People We Meet on Vacation", suggestedBy: "Big Rom" },
