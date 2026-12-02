@@ -44,6 +44,7 @@ button {
 button:disabled {
   cursor: default;
   opacity: 0.45;
+    transform: translateY(6px);
 }
 a:focus-visible,
 summary:focus-visible,
@@ -351,8 +352,7 @@ footer h2 {
   font-size: 12px;
   line-height: 1.4;
 }
-.opening-card header,
-.opening-actions {
+.opening-card header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -368,7 +368,7 @@ footer h2 {
   gap: 8px;
   height: min(192px, 43dvh);
   background: #eeede7;
-  animation: reel-cut 250ms ease-out;
+  animation: reel-cut 300ms ease-out;
 }
 .opening-posters img {
   display: block;
@@ -380,6 +380,7 @@ footer h2 {
 @keyframes reel-cut {
   from {
     opacity: 0.45;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -387,24 +388,6 @@ footer h2 {
 }
 .opening-caption {
   margin: 7px 0 0;
-}
-.opening-actions {
-  margin-top: 3px;
-}
-.opening-actions div,
-.opening-actions button {
-  display: flex;
-  align-items: center;
-}
-.opening-actions button {
-  min-width: 36px;
-  min-height: 36px;
-  justify-content: center;
-  gap: 5px;
-  padding: 0;
-}
-.opening-actions button:last-child {
-  padding-right: 1px;
 }
 .subpage {
   min-height: 48vh;
