@@ -1,6 +1,5 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import { CirclePlay } from "lucide-react";
 import Image from "next/image";
 import { programmeDays } from "@/lib/films";
 
@@ -17,8 +16,6 @@ export function Opening() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const replay = useRef<HTMLButtonElement>(null);
-  const automatic = useRef(true);
 
   function close() {
     dialog.current?.close();
@@ -59,60 +56,46 @@ export function Opening() {
   }, [playing, scene]);
   const { day, films } = stops[scene];
   return (
-    <>
-      <button
-        ref={replay}
-        className="play"
-        onClick={() => {
-          automatic.current = false;
-          open();
-        }}
-      >
-        <CirclePlay size={18} /> Replay the opening
-      </button>
-      <dialog
-        ref={dialog}
-        className="opening"
-        aria-label="31 Days opening sequence"
-        onClose={() => {
-          setPlaying(false);
-          try {
-            sessionStorage.setItem("31days-intro-seen", "1");
-          } catch {}
-          if (automatic.current)
-            document.getElementById("main")?.focus({ preventScroll: true });
-          else replay.current?.focus();
-        }}
-        onClick={close}
-      >
-        <section className="opening-card">
-          <header>
-            <span>Day {day}</span>
-            {films.length > 0 && <span aria-label="Four stars">★★★★</span>}
-          </header>
-          <div className="opening-posters" key={day}>
-            {films.length === 0 && <p>No film logged.</p>}
-            {films.map((film) => (
-              <Image
-                key={film.id}
-                src={"/posters/" + film.id + ".webp"}
-                width={128}
-                height={192}
-                sizes="128px"
-                loading="eager"
-                alt={film.title + " theatrical poster"}
-              />
-            ))}
-          </div>
+    <dialog
+      ref={dialog}
+      className="opening"
+      aria-label="31 Days opening sequence"
+      onClose={() => {
+        setPlaying(false);
+        try {
+          sessionStorage.setItem("31days-intro-seen", "1");
+        } catch {}
+        document.getElementById("main")?.focus({ preventScroll: true });
+      }}
+      onClick={close}
+    >
+      <section className="opening-card">
+        <header>
+          <span>Day {day}</span>
+          {films.length > 0 && <span aria-label="Four stars">★★★★</span>}
+        </header>
+        <div className="opening-posters" key={day}>
+          {films.length === 0 && <p>No film logged.</p>}
           {films.map((film) => (
-            <p key={film.id} className="opening-caption">
-              <strong>{film.title}</strong>
-              <br />
-              {film.excerpt}
-            </p>
+            <Image
+              key={film.id}
+              src={"/posters/" + film.id + ".webp"}
+              width={128}
+              height={192}
+              sizes="128px"
+              loading="eager"
+              alt={film.title + " theatrical poster"}
+            />
           ))}
-        </section>
-      </dialog>
-    </>
+        </div>
+        {films.map((film) => (
+          <p key={film.id} className="opening-caption">
+            <strong>{film.title}</strong>
+            <br />
+            {film.excerpt}
+          </p>
+        ))}
+      </section>
+    </dialog>
   );
 }

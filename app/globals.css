@@ -7,7 +7,7 @@
   --body: 1rem;
   --title: 1.5rem;
   --heading: 2.5rem;
-  --display: clamp(3.5rem, 7vw, 7rem);
+  --display: clamp(3rem, 5vw, 4rem);
 }
 .dark {
   --accent: var(--cream);
@@ -112,7 +112,6 @@ small {
 .mast,
 nav,
 .wordmark,
-.play,
 .theme,
 .subpage-intro a,
 .suggestions button,
@@ -166,11 +165,12 @@ nav [aria-current="page"] {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   align-items: center;
-  gap: 4vw;
-  padding-block: 42px;
+  gap: clamp(16px, 3vw, 32px);
+  padding-block: 16px;
 }
 .hero h1 {
-  margin: 0.15em 0;
+  margin: 4px 0;
+  white-space: nowrap;
 }
 .kicker i {
   display: none;
@@ -178,17 +178,13 @@ nav [aria-current="page"] {
 .subtitle {
   font-family: Georgia, serif;
 }
-.play {
-  margin-top: 24px;
-  padding: 8px 0;
-}
-.play:hover,
 .suggestions button:hover:not(:disabled) {
   text-decoration: underline;
 }
 .landscape img {
   width: 100%;
-  height: clamp(210px, 23vw, 332px);
+  height: clamp(138px, 15vw, 176px);
+  object-position: center 65%;
   display: block;
   object-fit: cover;
 }
@@ -421,11 +417,11 @@ footer {
   }
   .hero {
     grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 24px 0;
+    gap: 12px;
+    padding: 12px 0;
   }
   .landscape img {
-    height: 45vw;
+    height: clamp(108px, 30vw, 148px);
   }
   .key {
     grid-template-columns: repeat(2, minmax(0, 1fr));
