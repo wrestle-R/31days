@@ -11,11 +11,10 @@ import {
 
 type Lists = {
   watchlist: ListedFilm[];
-  suggestions: ListedFilm[];
   known: string[];
 };
 
-function LoadingRows({ kind }: { kind: "watchlist" | "search" | "saved" }) {
+function LoadingRows({ kind }: { kind: "watchlist" | "search" }) {
   const count = kind === "watchlist" ? watchlist.length : 2;
   return (
     <ul className="movie-skeleton" aria-hidden="true">
@@ -110,13 +109,11 @@ export function MovieSuggestions() {
         setLists((previous) =>
           previous && {
             ...previous,
-            suggestions: [
-              data,
-              ...previous.suggestions.filter(({ id }) => id !== data.id),
-            ],
+            watchlist: [...previous.watchlist.filter(({ id }) => id !== data.id), data],
+            known: [...previous.known, data.id],
           },
         );
-        setStatus(data.title + " suggested.");
+        setStatus(data.title + " added to the watchlist.");
       } else {
         setStatus(data.error);
       }
@@ -139,7 +136,9 @@ export function MovieSuggestions() {
               <span className="watchlist-number" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="listed-title">{film.title}</span>
+              <span className="listed-title">
+                {film.title}{film.year && <small className="movie-year">{film.year}</small>}
+              </span>
               {film.suggestedBy && (
                 <small className="movie-credit">
                   {film.suggestedBy === "Russel"
@@ -161,7 +160,7 @@ export function MovieSuggestions() {
       )}
       {listError && (
         <div className="suggestions list-error">
-          <p role="status">The movie lists could not be loaded.</p>
+          <p role="status">The watchlist could not be loaded.</p>
           <button type="button" onClick={refresh}>
             Retry loading
           </button>
@@ -226,12 +225,7 @@ export function MovieSuggestions() {
                   const key = normalizeTitle(film.title);
                   const label = lists?.known.includes(key)
                     ? "Already listed"
-                    : lists?.suggestions.some(
-                          (s) =>
-                            s.id === film.id || normalizeTitle(s.title) === key,
-                        )
-                      ? "Suggested"
-                      : "Suggest";
+                    : "Add to watchlist";
                   return (
                     <li key={film.id}>
                       <div>
@@ -240,7 +234,7 @@ export function MovieSuggestions() {
                       </div>
                       <button
                         type="button"
-                        disabled={!lists || pending !== null || label !== "Suggest"}
+                        disabled={!lists || pending !== null || label !== "Add to watchlist"}
                         onClick={() => suggest(film)}
                       >
                         {pending === film.id ? "Saving…" : label}
@@ -256,32 +250,6 @@ export function MovieSuggestions() {
           <p className="suggest-status" role="status">
             {status}
           </p>
-          <div className="saved">
-            <h2>Community suggestions</h2>
-            {loadingLists ? (
-              <div role="status" aria-label="Loading community suggestions">
-                <LoadingRows kind="saved" />
-              </div>
-            ) : lists?.suggestions.length ? (
-              <ul>
-                {lists.suggestions.map((film) => (
-                  <li key={film.id}>
-                    <span className="listed-title">
-                      {film.title}
-                      {film.year && (
-                        <small className="movie-year">{film.year}</small>
-                      )}
-                    </span>
-                    <small className="movie-credit">
-                      By {film.suggestedBy ?? "Anonymous"}
-                    </small>
-                  </li>
-                ))}
-              </ul>
-            ) : lists && (
-              <p className="suggest-hint">No suggestions yet.</p>
-            )}
-          </div>
           <p className="local-note">
             Movie data from{" "}
             <a

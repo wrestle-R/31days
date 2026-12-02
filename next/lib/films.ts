@@ -2,8 +2,7 @@ export type Film = { id: string; title: string; year?: number | null };
 export type ListedFilm = Film & { suggestedBy: string | null };
 export const suggesterNameLimit = 40;
 
-export const watchlist: { title: string; suggestedBy?: string }[] = [
-  { title: "27 Dresses", suggestedBy: "Gavin" },
+export const watchlist: { title: string; year?: number; suggestedBy?: string }[] = [
   { title: "Crazy Rich Asians", suggestedBy: "Mayank" },
   { title: "Before Midnight", suggestedBy: "Russel" },
   { title: "When Harry Met Sally...", suggestedBy: "Mayank" },
@@ -13,6 +12,11 @@ export const watchlist: { title: string; suggestedBy?: string }[] = [
   { title: "love hypothesis", suggestedBy: "Big Rom" },
   { title: "Before Sunset", suggestedBy: "Russel" },
   { title: "The Last Sunrise", suggestedBy: "Reni" },
+  { title: "50 First Dates", year: 2004, suggestedBy: "Mayank" },
+  { title: "The 40 Year-Old Virgin", year: 2005, suggestedBy: "Mayank" },
+  { title: "Crazy, Stupid, Love.", year: 2011, suggestedBy: "Mayank & Reni" },
+  { title: "Palm Springs", year: 2020, suggestedBy: "Mayank" },
+  { title: "Yes Man", year: 2008, suggestedBy: "Mayank" },
 ];
 
 const openingNight = {
@@ -29,7 +33,20 @@ const openingNight = {
     "The comedy gets a little cringey at times, but there's something very comforting about the whole movie. I don't know if it's a good thing or a bad thing, but no matter what Jason Segel does, he's still Marshall to me. The DUDE has mastered the art of playing lovable idiots, and I'm not complaining. something really comforting about seeing the friendship between Paul Rudd and Jason Segel",
 };
 
-export const entries = [openingNight];
+type Screening = Omit<typeof openingNight, "rating" | "excerpt" | "review"> &
+  Partial<Pick<typeof openingNight, "rating" | "excerpt" | "review">>;
+
+export const entries: Screening[] = [
+  openingNight,
+  {
+    id: "27-dresses",
+    title: "27 Dresses",
+    day: 2,
+    year: 2008,
+    time: "12:50 PM",
+    dateTime: "2026-12-02T12:50:00+05:30",
+  },
+];
 
 export const ratingKey = [
   "Technically a movie.",
@@ -64,11 +81,10 @@ export const catalog: Film[] = [
   { id: "proposal", title: "The Proposal", year: 2009 },
   { id: "10-things", title: "10 Things I Hate About You", year: 1999 },
   { id: "pretty-woman", title: "Pretty Woman", year: 1990 },
-  { id: "palm-springs", title: "Palm Springs", year: 2020 },
   { id: "love-actually", title: "Love Actually", year: 2003 },
   { id: "youve-got-mail", title: "You've Got Mail", year: 1998 },
   { id: "about-time", title: "About Time", year: 2013 },
   { id: "holiday", title: "The Holiday", year: 2006 },
-  ...watchlist.map(({ title }) => ({ id: normalizeTitle(title), title })),
+  ...watchlist.map(({ title, year }) => ({ id: normalizeTitle(title), title, year })),
   ...entries.map(({ id, title, year }) => ({ id, title, year })),
 ];

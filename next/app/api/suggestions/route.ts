@@ -7,7 +7,7 @@ export async function GET() {
     });
   } catch {
     return Response.json(
-      { error: "The movie lists could not be loaded. Please try again." },
+      { error: "The watchlist could not be loaded. Please try again." },
       { status: 503 },
     );
   }
@@ -59,28 +59,27 @@ export async function POST(request: Request) {
       await client.query("begin");
       await client.query("select pg_advisory_xact_lock(31012026)");
       const result = await client.query(
-        `insert into romcom_rewind_suggestions(id,title,year,title_key,suggested_by)
-         select $1,$2,$3,$4,$5 where not exists
-           (select 1 from romcom_watchlist where title_key=$4)
+        `insert into romcom_watchlist(tmdb_id,title,year,title_key,suggested_by)
+         values ($1,$2,$3,$4,$5)
          on conflict do nothing`,
         [
           input.id,
           movie.title,
           year,
           normalizeTitle(movie.title),
-          suggestedBy,
+          suggestedBy ?? "Anonymous",
         ],
       );
       await client.query("commit");
       return result.rowCount
         ? Response.json(
-            { id: input.id, title: movie.title, year, suggestedBy },
+            { id: normalizeTitle(movie.title), title: movie.title, year, suggestedBy: suggestedBy ?? "Anonymous" },
             { status: 201 },
           )
         : Response.json(
             {
               error:
-                "That film is already suggested, watched or on the watchlist.",
+                "That film is already watched or on the watchlist.",
             },
             { status: 409 },
           );

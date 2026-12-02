@@ -29,18 +29,18 @@ export function FilmTimeline() {
                     {film.time && <> · <time dateTime={film.dateTime}>{film.time}</time></>}
                   </p>
                   <h3>{film.title}</h3>
-                  <span
+                  {film.rating !== undefined && <span
                     className="stars"
                     aria-label={film.rating + " out of five stars"}
                   >
                     {"★".repeat(film.rating)}
                     {"☆".repeat(5 - film.rating)}
-                  </span>
+                  </span>}
                 </div>
-                <div className="review">
-                  <p>{film.excerpt}</p>
+                {(film.excerpt || film.review) && <div className="review">
+                  {film.excerpt && <p>{film.excerpt}</p>}
                   {film.review && <p>{film.review}</p>}
-                </div>
+                </div>}
               </article>
             ))}
           </div>
