@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { programmeDays } from "@/next/lib/films";
+import { programmeDays } from "@/lib/films";
 
 export function FilmTimeline() {
   return (

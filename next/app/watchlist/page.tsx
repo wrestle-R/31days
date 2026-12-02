@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { watchlist } from "@/next/lib/films";
-import { MovieSuggestions } from "@/next/components/movie-suggestions";
+import { watchlist } from "@/lib/films";
+import { MovieSuggestions } from "@/components/movie-suggestions";
 
 export const metadata: Metadata = { title: "Watchlist" };
 

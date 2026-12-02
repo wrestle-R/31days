@@ -1,10 +1,11 @@
+import "./globals.css";
 import type { Metadata } from "next";
 import "@fontsource/caveat/latin-400.css";
 import "@fontsource/caveat/latin-700.css";
 import { ThemeProvider } from "next-themes";
 
-import { Header } from "@/next/components/header";
-import { ratingKey } from "@/next/lib/films";
+import { Header } from "@/components/header";
+import { ratingKey } from "@/lib/films";
 
 export const metadata: Metadata = {
   title: { default: "31 Days", template: "%s · 31 Days" },

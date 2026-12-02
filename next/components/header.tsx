@@ -1,8 +1,9 @@
 "use client";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Aperture, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 
 export function Header() {
   const path = usePathname();
@@ -10,7 +11,7 @@ export function Header() {
   return (
     <header className="mast wrap">
       <Link href="/" className="wordmark">
-        <Aperture aria-hidden="true" />
+        <Image src="/icon.svg" width={28} height={28} alt="" />
         31 Days
       </Link>
       <nav aria-label="Main navigation">

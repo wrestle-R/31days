@@ -1,6 +1,6 @@
-import { FilmTimeline } from "@/next/components/film-timeline";
-import { entries } from "@/next/lib/films";
-import { CoastalHero } from "@/next/components/coastal-hero";
+import { FilmTimeline } from "@/components/film-timeline";
+import { entries } from "@/lib/films";
+import { CoastalHero } from "@/components/coastal-hero";
 
 export default function Programme() {
   return (

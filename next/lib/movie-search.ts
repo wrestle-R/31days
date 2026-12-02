@@ -1,4 +1,4 @@
-import { catalog, normalizeTitle, type Film } from "@/next/lib/films";
+import { catalog, normalizeTitle, type Film } from "@/lib/films";
 
 type TmdbMovie = { id: number; title: string; release_date?: string };
 

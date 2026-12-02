@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import { programmeDays } from "@/next/lib/films";
+import { programmeDays } from "@/lib/films";
 
 const stops = programmeDays.flatMap(({ day, films }) =>
   Array.from(
