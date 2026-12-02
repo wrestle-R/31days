@@ -43,8 +43,11 @@ export const entries: Screening[] = [
     title: "27 Dresses",
     day: 2,
     year: 2008,
+    rating: 4,
     time: "12:50 PM",
     dateTime: "2026-12-02T12:50:00+05:30",
+    review:
+      "Absolutely loved the first act of this movie, which is quite rare in romcoms. The whole jealousy bit was shown quite well. I loved seeing Melora Hardin (Jan from The Office). I felt like a kid who randomly recognized someone walking down the street.",
   },
 ];
 
