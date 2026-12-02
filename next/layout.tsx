@@ -54,17 +54,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </a>
                 .
               </p>
-              <p>
-                I love the coastal ride in Daiki Fujita’s{" "}
-                <a
-                  href="https://aday.daikifujita.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  A Day: Seasons of Youth ↗
-                </a>
-                . The winter scene here is adapted from it.
-              </p>
             </section>
           </footer>
         </ThemeProvider>

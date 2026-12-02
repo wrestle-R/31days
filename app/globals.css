@@ -1,10 +1,8 @@
 :root {
-  --cream: #f7f7f2;
   --grid: #85858b36;
-  --charcoal: oklch(0.291727 0.008443 255.5684);
-  --accent: oklch(0.479317 0.061566 240.6792);
-  --paper: var(--cream);
-  --ink: var(--charcoal);
+  --accent: #6e85a3;
+  --paper: #f7f7f2;
+  --ink: #24252a;
   --body: 1rem;
   --title: 1.5rem;
   --heading: 2.5rem;
@@ -12,9 +10,9 @@
 }
 .dark {
   --grid: #9b9da52e;
-  --accent: var(--cream);
-  --paper: var(--charcoal);
-  --ink: var(--cream);
+  --accent: #a6bad4;
+  --paper: #101115;
+  --ink: #dedee3;
   color-scheme: dark;
 }
 * {
