@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { watchlist } from "@/lib/films";
 import { MovieSuggestions } from "@/components/movie-suggestions";
 
@@ -13,7 +11,6 @@ export default function WatchlistPage() {
         <p className="session"><span aria-hidden="true" />December 2026</p>
         <h1>The <em>watchlist.</em></h1>
         <p>{watchlist.length} films I might get to this month.</p>
-        <Link href="#suggest">Suggest a film <ArrowUpRight data-icon="inline-end" /></Link>
       </div>
       <ol className="watchlist">
         {watchlist.map((title, index) => (
