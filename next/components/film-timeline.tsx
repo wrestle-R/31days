@@ -13,7 +13,6 @@ export function FilmTimeline() {
             {films.length > 1 && <small>{films.length} films</small>}
           </div>
           <div className="screenings">
-            {!films.length && <p>No film logged.</p>}
             {films.map((film) => (
               <article key={film.id} className="screening">
                 <Image
@@ -27,7 +26,7 @@ export function FilmTimeline() {
                 <div className="film-info">
                   <p>
                     {film.year}
-                    {film.time && " · " + film.time}
+                    {film.time && <> · <time dateTime={film.dateTime}>{film.time}</time></>}
                   </p>
                   <h3>{film.title}</h3>
                   <span

@@ -21,8 +21,8 @@ const openingNight = {
   day: 1,
   year: 2009,
   rating: 4,
-  time: "8:15 PM",
-  dateTime: "2026-12-01T20:15:00+05:30",
+  time: "8:45 PM",
+  dateTime: "2026-12-01T20:45:00+05:30",
   excerpt:
     "Genuinely good movie, amazingly stacked cast and such an easy watch.",
   review:
@@ -138,7 +138,7 @@ export const programmeDays = Array.from(
     day: index + 1,
     films: entries.filter((film) => film.day === index + 1),
   }),
-);
+).filter(({ films }) => films.length > 0);
 
 export const normalizeTitle = (title: string) =>
   title

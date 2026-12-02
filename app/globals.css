@@ -310,16 +310,6 @@ footer h2 {
 .credit p + p {
   margin-top: 8px;
 }
-.reel-controls {
-  display: flex;
-  justify-content: space-between;
-}
-.reel-controls button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-}
 .opening {
   margin: 0;
   padding: 18px;

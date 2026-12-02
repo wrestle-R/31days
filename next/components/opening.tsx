@@ -1,12 +1,11 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { programmeDays } from "@/next/lib/films";
 
 const stops = programmeDays.flatMap(({ day, films }) =>
   Array.from(
-    { length: Math.max(1, Math.ceil(films.length / 2)) },
+    { length: Math.ceil(films.length / 2) },
     (_, page) => ({
       day,
       films: films.slice(page * 2, page * 2 + 2),
@@ -37,20 +36,6 @@ export function Opening() {
     document.body.style.overflow = "hidden";
     function key(event: KeyboardEvent) {
       if (event.isComposing || event.key === "Tab") return;
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        setScene(
-          (index) =>
-            (index + (event.key === "ArrowLeft" ? -1 : 1) + stops.length) %
-            stops.length,
-        );
-        return;
-      }
-      if (
-        event.target instanceof HTMLButtonElement &&
-        ["Enter", " "].includes(event.key)
-      )
-        return;
       event.preventDefault();
       close();
     }
@@ -58,7 +43,7 @@ export function Opening() {
     const timer = window.setTimeout(() => {
       if (scene === stops.length - 1) close();
       else setScene(scene + 1);
-    }, 2200);
+    }, 1200);
     return () => {
       document.body.style.overflow = overflow;
       window.removeEventListener("keydown", key, true);
@@ -83,7 +68,6 @@ export function Opening() {
           {films.length > 0 && <span aria-label="Four stars">★★★★</span>}
         </header>
         <div className="opening-posters" key={day}>
-          {films.length === 0 && <p>No film logged.</p>}
           {films.map((film) => (
             <Image
               key={film.id}
@@ -96,26 +80,11 @@ export function Opening() {
             />
           ))}
         </div>
-        <div className="reel-controls">
-          <button
-            aria-label="Previous slide"
-            onClick={(event) => {
-              event.stopPropagation();
-              setScene((index) => (index + stops.length - 1) % stops.length);
-            }}
-          >
-            <ChevronLeft size={20} />
-          </button>
-          <button
-            aria-label="Next slide"
-            onClick={(event) => {
-              event.stopPropagation();
-              setScene((index) => (index + 1) % stops.length);
-            }}
-          >
-            <ChevronRight size={20} />
-          </button>
-        </div>
+        {films.filter((film) => film.time).map((film) => (
+          <p className="opening-caption" key={film.id}>
+            <time dateTime={film.dateTime}>{film.time} · {day} December</time>
+          </p>
+        ))}
       </section>
     </dialog>
   );
