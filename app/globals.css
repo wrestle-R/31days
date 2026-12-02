@@ -1,16 +1,17 @@
 :root {
-  --cream: #f6f3e9;
-  --pine: #24372e;
-  --red: #a74338;
+  --cream: #fffdf6;
+  --charcoal: oklch(0.291727 0.008443 255.5684);
+  --accent: oklch(0.479317 0.061566 240.6792);
   --paper: var(--cream);
-  --ink: var(--pine);
+  --ink: var(--charcoal);
   --body: 1rem;
   --title: 1.5rem;
   --heading: 2.5rem;
   --display: clamp(3.5rem, 7vw, 7rem);
 }
 .dark {
-  --paper: var(--pine);
+  --accent: var(--cream);
+  --paper: var(--charcoal);
   --ink: var(--cream);
   color-scheme: dark;
 }
@@ -116,7 +117,6 @@ nav,
 .subpage-intro a,
 .suggestions button,
 .colophon,
-.film-date,
 .landscape figcaption,
 .section-head,
 .opening-card header {
@@ -136,7 +136,7 @@ nav,
 }
 .wordmark svg {
   width: 22px;
-  color: var(--red);
+  color: var(--accent);
 }
 nav {
   gap: 1.25rem;
@@ -186,10 +186,7 @@ nav [aria-current="page"] {
 .suggestions button:hover:not(:disabled) {
   text-decoration: underline;
 }
-.still {
-  position: relative;
-}
-.still img {
+.landscape img {
   width: 100%;
   height: clamp(210px, 23vw, 332px);
   display: block;
@@ -197,7 +194,6 @@ nav [aria-current="page"] {
 }
 .landscape figcaption,
 .colophon,
-.film-date,
 .section-head,
 .opening-card header {
   justify-content: space-between;
@@ -206,19 +202,18 @@ nav [aria-current="page"] {
   flex-wrap: wrap;
   padding-top: 8px;
 }
-.time-panel {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  background: var(--paper);
-  color: var(--ink);
+.instruments,
+.instrument {
   display: flex;
-  gap: 8px;
   align-items: center;
-  padding: 5px 12px 5px 4px;
+  gap: 12px;
 }
-.time-panel small,
-.reset-time {
+.instruments {
+  margin-top: 24px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.instrument strong {
   display: block;
 }
 .reset-time {
@@ -227,8 +222,8 @@ nav [aria-current="page"] {
 }
 .dial {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   touch-action: none;
   cursor: grab;
 }
@@ -241,7 +236,7 @@ nav [aria-current="page"] {
 }
 .dial span {
   position: absolute;
-  inset: 8px;
+  inset: 5px;
   pointer-events: none;
 }
 .dial span::after {
@@ -249,8 +244,10 @@ nav [aria-current="page"] {
   position: absolute;
   left: 50%;
   top: 0;
-  width: 2px;
-  height: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  translate: -50% -50%;
   background: currentColor;
 }
 .programme {
@@ -264,15 +261,51 @@ nav [aria-current="page"] {
 .section-head h2 {
   margin-top: 4px;
 }
-.shelf {
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 36px 20px;
+  gap: 36px;
+}
+.screening-day {
+  display: grid;
+  grid-template-columns: minmax(95px, 14%) minmax(0, 1fr);
+  gap: 20px;
+}
+.day-heading {
+  font:
+    bold var(--title)/1.3 Georgia,
+    serif;
+}
+.day-heading small {
+  display: block;
+  font:
+    400 var(--body)/1.5 Arial,
+    sans-serif;
+}
+.screenings {
+  display: grid;
+  gap: 20px;
+}
+.screening {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 64ch);
+  gap: 8px 24px;
   align-items: start;
 }
-.film-date {
-  flex-wrap: wrap;
-  margin-bottom: 8px;
+.screening .poster {
+  grid-row: span 2;
+}
+.film-info h3 {
+  margin: 4px 0;
+}
+.review {
+  grid-column: 2;
+  line-height: 1.6;
+}
+.review p + p {
+  margin-top: 10px;
 }
 .poster {
   display: block;
@@ -281,20 +314,8 @@ nav [aria-current="page"] {
   aspect-ratio: 2/3;
   object-fit: cover;
 }
-.film h3 {
-  margin: 10px 0 4px;
-}
 .stars {
-  color: var(--red);
-}
-.dark .stars {
-  color: var(--ink);
-}
-.film details {
-  margin-top: 8px;
-}
-.film details p {
-  margin-top: 8px;
+  color: var(--accent);
 }
 footer {
   padding: 24px 0;
@@ -434,7 +455,6 @@ footer {
   text-decoration: none;
 }
 @media (max-width: 900px) {
-  .shelf,
   .key {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -452,15 +472,29 @@ footer {
     gap: 20px;
     padding: 24px 0;
   }
-  .still img {
+  .landscape img {
     height: 45vw;
   }
-  .shelf,
   .key {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .shelf {
-    gap: 26px 12px;
+  .screening-day {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .screening {
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .screening .poster {
+    grid-row: auto;
+  }
+  .review {
+    grid-column: 1/-1;
+  }
+  .day-heading small {
+    display: inline;
+    margin-left: 10px;
   }
   .wordmark svg {
     display: none;

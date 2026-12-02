@@ -4,141 +4,170 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Opening } from "./opening";
 
-const scenes = {
-  shore: "The bicycle road curves along the blue coast.",
-  blossoms: "Two students cycle beneath flowering cherry trees.",
-  "day-train": "A train passes the riders under a bright coastal sky.",
-  "last-train": "The last light falls across a train by the sea.",
-  sunset: "Golden light follows the road downhill toward the water.",
-  autumn: "Autumn leaves frame the winding road.",
-  fireworks: "Fireworks light the night sky over the coastal road.",
-};
-type Scene = keyof typeof scenes;
-const phaseScenes: Record<string, Scene> = {
-  Night: "fireworks",
-  Morning: "blossoms",
-  Day: "shore",
-  Evening: "sunset",
-};
-const minuteOfDay = () => {
+const seasons = ["Winter", "Spring", "Summer", "Autumn"];
+function localReading() {
   const now = new Date();
-  return now.getHours() * 60 + now.getMinutes();
-};
+  return {
+    minute: now.getHours() * 60 + now.getMinutes(),
+    season: Math.floor(((now.getMonth() + 1) % 12) / 3),
+  };
+}
+
+function Dial({
+  label,
+  reading,
+  value,
+  steps,
+  increment,
+  onChange,
+}: {
+  label: string;
+  reading: string;
+  value: number;
+  steps: number;
+  increment: number;
+  onChange: (value: number) => void;
+}) {
+  const pointer = useRef<number | null>(null);
+  function readPointer(event: React.PointerEvent<HTMLButtonElement>) {
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - box.left - box.width / 2;
+    const y = event.clientY - box.top - box.height / 2;
+    if (Math.hypot(x, y) < 5) return;
+    onChange(
+      (Math.round((Math.atan2(x, -y) / (2 * Math.PI)) * steps) + steps) % steps,
+    );
+  }
+  return (
+    <div className="instrument">
+      <button
+        className="dial"
+        role="slider"
+        aria-label={label}
+        aria-valuetext={reading}
+        aria-valuemin={0}
+        aria-valuemax={steps - 1}
+        aria-valuenow={value}
+        onPointerDown={(event) => {
+          pointer.current = event.pointerId;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          readPointer(event);
+        }}
+        onPointerMove={(event) => {
+          if (pointer.current === event.pointerId) readPointer(event);
+        }}
+        onLostPointerCapture={() => {
+          pointer.current = null;
+        }}
+        onKeyDown={(event) => {
+          const offsets: Record<string, number> = {
+            ArrowRight: increment,
+            ArrowUp: increment,
+            ArrowLeft: -increment,
+            ArrowDown: -increment,
+          };
+          if (
+            !Object.hasOwn(offsets, event.key) &&
+            event.key !== "Home" &&
+            event.key !== "End"
+          )
+            return;
+          event.preventDefault();
+          onChange(
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? steps - 1
+                : (value + offsets[event.key] + steps) % steps,
+          );
+        }}
+      >
+        <span style={{ transform: `rotate(${(value / steps) * 360}deg)` }} />
+      </button>
+      <div>
+        {label}
+        <strong>{reading}</strong>
+      </div>
+    </div>
+  );
+}
+
 export function CoastalHero() {
-  const [local, setLocal] = useState<number | null>(null);
-  const [manual, setManual] = useState<number | null>(null);
-  const drag = useRef<number | null>(null);
+  const [local, setLocal] = useState<ReturnType<typeof localReading> | null>(
+    null,
+  );
+  const [manualTime, setTime] = useState<number | null>(null);
+  const [manualSeason, setSeason] = useState<number | null>(null);
   useEffect(() => {
-    const update = () => setLocal(minuteOfDay());
-    const kickoff = requestAnimationFrame(update);
-    const timer = setInterval(update, 1000);
+    const update = () => {
+      const next = localReading();
+      setLocal((prev) =>
+        prev?.minute === next.minute && prev.season === next.season
+          ? prev
+          : next,
+      );
+    };
+    const frame = requestAnimationFrame(update),
+      timer = setInterval(update, 1000);
     window.addEventListener("focus", update);
     return () => {
-      cancelAnimationFrame(kickoff);
+      cancelAnimationFrame(frame);
       clearInterval(timer);
       window.removeEventListener("focus", update);
     };
   }, []);
-  const minute = manual ?? local ?? 720;
-  const phase = ["Night", "Morning", "Day", "Evening"][
-    Math.floor((minute + 180) / 360) % 4
-  ];
-  const scene = phaseScenes[phase];
+  const minute = manualTime ?? local?.minute ?? 0,
+    season = manualSeason ?? local?.season ?? 0;
   const clock = [Math.floor(minute / 60), minute % 60]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
-  const stamp = local === null ? "Local time" : phase + " · " + clock;
-  function point(event: React.PointerEvent<HTMLButtonElement>) {
-    const box = event.currentTarget.getBoundingClientRect();
-    const dx = event.clientX - box.left - box.width / 2,
-      dy = event.clientY - box.top - box.height / 2;
-    if (Math.hypot(dx, dy) < 5) return;
-    setManual(
-      Math.round(((Math.atan2(dx, -dy) / (2 * Math.PI) + 1) % 1) * 1440) % 1440,
-    );
-  }
   return (
-    <section className={"hero phase-" + phase.toLowerCase()}>
+    <section className="hero">
       <div className="hero-copy">
-        <p className="kicker">
-          <i /> December 2026
-        </p>
-        <h1>
-          31 <em>Days</em>
-        </h1>
+        <p className="kicker">December 2026</p>
+        <h1>31 Days</h1>
         <p className="subtitle">A December of romantic comedies.</p>
+        <div className="instruments">
+          <Dial
+            label="Time"
+            reading={local ? clock : "…"}
+            value={minute}
+            steps={1440}
+            increment={15}
+            onChange={setTime}
+          />
+          <Dial
+            label="Season"
+            reading={local ? seasons[season] : "…"}
+            value={season}
+            steps={4}
+            increment={1}
+            onChange={setSeason}
+          />
+        </div>
+        {(manualTime !== null || manualSeason !== null) && (
+          <button
+            className="reset-time"
+            onClick={() => {
+              setTime(null);
+              setSeason(null);
+            }}
+          >
+            Reset to local date and time
+          </button>
+        )}
         <Opening />
       </div>
       <figure className="landscape">
-        <div className="still">
-          <Image
-            src={"/a-day/" + scene + ".webp"}
-            alt={scenes[scene]}
-            width={1200}
-            height={650}
-            sizes="(max-width:600px) 92vw, 60vw"
-            priority
-          />
-          <div className="time-panel">
-            <button
-              className="dial"
-              role="slider"
-              aria-label="Scene time"
-              title="Drag to change the scene time"
-              aria-valuemin={0}
-              aria-valuemax={1439}
-              aria-valuenow={minute}
-              aria-valuetext={stamp}
-              onPointerDown={(e) => {
-                drag.current = e.pointerId;
-                e.currentTarget.setPointerCapture(e.pointerId);
-                point(e);
-              }}
-              onPointerMove={(e) => {
-                if (drag.current === e.pointerId) point(e);
-              }}
-              onLostPointerCapture={() => {
-                drag.current = null;
-              }}
-              onKeyDown={(e) => {
-                const offset: Record<string, number> = {
-                  ArrowUp: 15,
-                  ArrowRight: 15,
-                  ArrowDown: -15,
-                  ArrowLeft: -15,
-                  PageUp: 60,
-                  PageDown: -60,
-                };
-                if (e.key in offset || e.key === "Home" || e.key === "End") {
-                  e.preventDefault();
-                  setManual(
-                    e.key === "Home"
-                      ? 0
-                      : e.key === "End"
-                        ? 1439
-                        : (minute + offset[e.key] + 1440) % 1440,
-                  );
-                }
-              }}
-            >
-              <span style={{ transform: "rotate(" + minute / 4 + "deg)" }} />
-            </button>
-            <div>
-              <strong>{stamp}</strong>
-              {manual === null ? (
-                <small>Local time</small>
-              ) : (
-                <button className="reset-time" onClick={() => setManual(null)}>
-                  Use local time ↺
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-        <figcaption>
-          <a href="https://aday.daikifujita.com/">A Day · Seasons of Youth ↗</a>
-          <span>Daiki Fujita</span>
-        </figcaption>
+        <Image
+          src="/a-day/december-coast.webp"
+          alt="A cyclist in a red scarf follows the snowy sea wall under Christmas lights."
+          width={1500}
+          height={900}
+          sizes="(max-width:650px) 92vw, 60vw"
+          priority
+        />
+        <figcaption>December on the coast</figcaption>
       </figure>
     </section>
   );

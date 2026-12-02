@@ -123,7 +123,7 @@ export function MovieSuggestions() {
           }) : <li>No movies found.</li>}
         </ul>
       )}
-      {currentSearch?.source === "tmdb" && <p className="local-note">Movie data from <a href="https://www.themoviedb.org/">TMDB</a>. This product is not endorsed or certified by TMDB.</p>}
+      {currentSearch?.source === "tmdb" && <p className="local-note">Movie data from <a target="_blank" rel="noopener noreferrer" href="https://www.themoviedb.org/">TMDB</a>. This product is not endorsed or certified by TMDB.</p>}
       <p className="suggest-status" role="status" aria-live="polite">{status}</p>
       {saved.length > 0 && (
         <div className="saved">

@@ -37,14 +37,27 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </ul>
             <p className="source-note">
               I love the little details in Daiki Fujita’s{" "}
-              <strong>A Day: Seasons of Youth</strong>. The coastal scenes here are from
-              his site.{" "}
-              <a href="https://aday.daikifujita.com/">Take the ride ↗</a>
+              <strong>A Day: Seasons of Youth</strong>. The December image here
+              is a Christmas adaptation of his coastal road.{" "}
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://aday.daikifujita.com/"
+              >
+                Take the ride ↗
+              </a>
             </p>
             <div className="colophon">
               <Link href="/">31 Days</Link>
               <span>
-                December 2026 · <a href="https://russel.is-a.dev/">Russel</a>
+                December 2026 ·{" "}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://russel.is-a.dev/"
+                >
+                  Russel
+                </a>
               </span>
             </div>
           </footer>
