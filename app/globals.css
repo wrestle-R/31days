@@ -398,6 +398,10 @@ footer h2 {
 .suggestions label {
   font-weight: bold;
 }
+.watchlist-suggest {
+  margin-top: 40px;
+  scroll-margin-top: 24px;
+}
 .suggest-input {
   display: flex;
   align-items: center;

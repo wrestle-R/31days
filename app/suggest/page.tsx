@@ -1,1 +1,1 @@
-export { default, metadata } from "@/next/pages/suggest";
+export { default } from "@/next/pages/suggest";

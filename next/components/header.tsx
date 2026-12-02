@@ -17,7 +17,6 @@ export function Header() {
         {[
           ["/", "Programme"],
           ["/watchlist", "Watchlist"],
-          ["/suggest", "Suggest"],
         ].map(([href, label]) => (
           <Link
             key={href}
