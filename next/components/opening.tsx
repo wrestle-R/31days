@@ -80,11 +80,6 @@ export function Opening() {
             />
           ))}
         </div>
-        {films.filter((film) => film.time).map((film) => (
-          <p className="opening-caption" key={film.id}>
-            <time dateTime={film.dateTime}>{film.time} · {day} December</time>
-          </p>
-        ))}
       </section>
     </dialog>
   );
