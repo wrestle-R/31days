@@ -49,6 +49,17 @@ export const entries: Screening[] = [
     review:
       "Absolutely loved the first act of this movie, which is quite rare in romcoms. The whole jealousy bit was shown quite well. I loved seeing Melora Hardin (Jan from The Office). I felt like a kid who randomly recognized someone walking down the street.",
   },
+  {
+    id: "yes-man",
+    title: "Yes Man",
+    day: 2,
+    year: 2008,
+    rating: 5,
+    time: "11:00 PM",
+    dateTime: "2026-12-02T23:00:00+05:30",
+    review:
+      "LOVE THIS MOVIE! I'm not sure of a lot of things in life, but God, I love Jim Carrey. A perfect movie in my opinion, with a perfect cast. The character development from pure sadness in the first act to literally Jim Carrey was wonderful. It's a rare thing to see character development in a romcom, but I loved it.",
+  },
 ];
 
 export const ratingKey = [
