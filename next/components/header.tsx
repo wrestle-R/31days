@@ -14,18 +14,12 @@ export function Header() {
         31 Days
       </Link>
       <nav aria-label="Main navigation">
-        {[
-          ["/", "Programme"],
-          ["/watchlist", "Watchlist"],
-        ].map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={path === href ? "page" : undefined}
-          >
-            {label}
-          </Link>
-        ))}
+        <Link
+          href="/watchlist"
+          aria-current={path === "/watchlist" ? "page" : undefined}
+        >
+          Watchlist
+        </Link>
       </nav>
       <button
         className="theme"
