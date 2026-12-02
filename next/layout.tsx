@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import "@fontsource/caveat/latin-400.css";
+import "@fontsource/caveat/latin-700.css";
 import { ThemeProvider } from "next-themes";
 
 import { Header } from "@/next/components/header";
@@ -24,42 +25,47 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <Header />
           {children}
           <footer className="wrap">
-            <h2>The star guide</h2>
-            <ul className="key">
-              {[...ratingKey].reverse().map((meaning, i) => (
-                <li key={meaning}>
-                  <span className="stars" aria-label={String(5 - i) + " stars"}>
-                    {"★".repeat(5 - i)}
-                  </span>
-                  {meaning}
-                </li>
-              ))}
-            </ul>
-            <p className="source-note">
-              I love the little details in Daiki Fujita’s{" "}
-              <strong>A Day: Seasons of Youth</strong>. The December image here
-              is a Christmas adaptation of his coastal road.{" "}
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://aday.daikifujita.com/"
-              >
-                Take the ride ↗
-              </a>
-            </p>
-            <div className="colophon">
-              <Link href="/">31 Days</Link>
-              <span>
-                December 2026 ·{" "}
+            <section>
+              <h2>The star guide</h2>
+              <ul className="key">
+                {[...ratingKey].reverse().map((meaning, i) => (
+                  <li key={meaning}>
+                    <span
+                      className="stars"
+                      aria-label={String(5 - i) + " stars"}
+                    >
+                      {"★".repeat(5 - i)}
+                    </span>
+                    {meaning}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="credit">
+              <h2>About 31 Days</h2>
+              <p>
+                A December watchlog by{" "}
                 <a
+                  href="https://russel.is-a.dev/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  href="https://russel.is-a.dev/"
                 >
                   Russel
                 </a>
-              </span>
-            </div>
+                .
+              </p>
+              <p>
+                I love the coastal ride in Daiki Fujita’s{" "}
+                <a
+                  href="https://aday.daikifujita.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  A Day: Seasons of Youth ↗
+                </a>
+                . The winter scene here is adapted from it.
+              </p>
+            </section>
           </footer>
         </ThemeProvider>
       </body>

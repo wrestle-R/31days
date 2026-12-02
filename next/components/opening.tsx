@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { programmeDays } from "@/next/lib/films";
 
@@ -27,9 +28,6 @@ export function Opening() {
     setPlaying(true);
   }
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem("31days-intro-seen")) return;
-    } catch {}
     const frame = requestAnimationFrame(open);
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -38,10 +36,23 @@ export function Opening() {
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     function key(event: KeyboardEvent) {
-      if (!event.isComposing) {
+      if (event.isComposing || event.key === "Tab") return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
-        close();
+        setScene(
+          (index) =>
+            (index + (event.key === "ArrowLeft" ? -1 : 1) + stops.length) %
+            stops.length,
+        );
+        return;
       }
+      if (
+        event.target instanceof HTMLButtonElement &&
+        ["Enter", " "].includes(event.key)
+      )
+        return;
+      event.preventDefault();
+      close();
     }
     window.addEventListener("keydown", key, true);
     const timer = window.setTimeout(() => {
@@ -62,9 +73,6 @@ export function Opening() {
       aria-label="31 Days opening sequence"
       onClose={() => {
         setPlaying(false);
-        try {
-          sessionStorage.setItem("31days-intro-seen", "1");
-        } catch {}
         document.getElementById("main")?.focus({ preventScroll: true });
       }}
       onClick={close}
@@ -88,13 +96,26 @@ export function Opening() {
             />
           ))}
         </div>
-        {films.map((film) => (
-          <p key={film.id} className="opening-caption">
-            <strong>{film.title}</strong>
-            <br />
-            {film.excerpt}
-          </p>
-        ))}
+        <div className="reel-controls">
+          <button
+            aria-label="Previous slide"
+            onClick={(event) => {
+              event.stopPropagation();
+              setScene((index) => (index + stops.length - 1) % stops.length);
+            }}
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            aria-label="Next slide"
+            onClick={(event) => {
+              event.stopPropagation();
+              setScene((index) => (index + 1) % stops.length);
+            }}
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
       </section>
     </dialog>
   );
