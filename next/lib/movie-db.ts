@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-import { entries, normalizeTitle, watchlist, type Film } from "./films";
+import { entries, normalizeTitle, watchlist, type ListedFilm } from "./films";
 const globalDb = globalThis as unknown as { moviePool?: Pool };
 export function movieDb() {
   if (!process.env.DATABASE_URL) throw new Error("Database is not configured");
@@ -16,24 +16,49 @@ export async function movieLists() {
   try {
     await client.query("begin");
     await client.query("select pg_advisory_xact_lock(31012026)");
-    for (const title of watchlist)
-      await client.query(
-        "insert into romcom_watchlist(title_key,title) values ($1,$2) on conflict do nothing",
-        [normalizeTitle(title), title],
-      );
-    for (const { title } of entries)
-      await client.query(
-        "insert into romcom_watchlist(title_key,title,state) values ($1,$2,'watched') on conflict (title_key) do update set state='watched'",
-        [normalizeTitle(title), title],
-      );
     await client.query(
-      "delete from romcom_rewind_suggestions s using romcom_watchlist w where s.title_key=w.title_key",
+      `insert into romcom_watchlist(title_key,title,suggested_by)
+       select distinct on (title_key) title_key, title, suggested_by
+       from unnest($1::text[], $2::text[], $3::text[]) with ordinality
+         as film(title_key, title, suggested_by, position)
+       order by title_key, position
+       on conflict (title_key) do update set suggested_by = excluded.suggested_by
+       where romcom_watchlist.suggested_by is null and excluded.suggested_by is not null`,
+      [
+        watchlist.map(({ title }) => normalizeTitle(title)),
+        watchlist.map(({ title }) => title),
+        watchlist.map(({ suggestedBy }) => suggestedBy ?? null),
+      ],
     );
-    const films = await client.query<Film>(
-      "select title_key as id,title from romcom_watchlist where state='watchlist' order by created_at,title",
+    await client.query(
+      `insert into romcom_watchlist(title_key,title,state)
+       select distinct on (title_key) title_key, title, 'watched'
+       from unnest($1::text[], $2::text[]) with ordinality
+         as entry(title_key, title, position)
+       order by title_key, position
+       on conflict (title_key) do update set state='watched'
+       where romcom_watchlist.state <> 'watched'`,
+      [
+        entries.map(({ title }) => normalizeTitle(title)),
+        entries.map(({ title }) => title),
+      ],
     );
-    const suggestions = await client.query<Film>(
-      "select id,title,year from romcom_rewind_suggestions order by created_at desc",
+    await client.query(
+      `with promoted as (
+         delete from romcom_rewind_suggestions s
+         using romcom_watchlist w where s.title_key=w.title_key
+         returning s.title_key, coalesce(s.suggested_by, 'Anonymous') as suggested_by
+       )
+       update romcom_watchlist w set suggested_by=p.suggested_by
+       from promoted p where p.title_key=w.title_key and w.suggested_by is null`,
+    );
+    const films = await client.query<ListedFilm>(
+      `select title_key as id,title,suggested_by as "suggestedBy"
+       from romcom_watchlist where state='watchlist' order by created_at,title`,
+    );
+    const suggestions = await client.query<ListedFilm>(
+      `select id,title,year,suggested_by as "suggestedBy"
+       from romcom_rewind_suggestions order by created_at desc`,
     );
     const known = await client.query<{ title_key: string }>(
       "select title_key from romcom_watchlist",

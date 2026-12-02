@@ -1,16 +1,18 @@
-export type Film = { id: string; title: string; year?: number };
+export type Film = { id: string; title: string; year?: number | null };
+export type ListedFilm = Film & { suggestedBy: string | null };
+export const suggesterNameLimit = 40;
 
-export const watchlist = [
-  "27 Dresses",
-  "Crazy Rich Asians",
-  "Before Midnight",
-  "When Harry Met Sally...",
-  "People We Meet on Vacation",
-  "Before Sunrise",
-  "13 Going on 30",
-  "love hypothesis",
-  "Before Sunset",
-  "The Last Sunrise",
+export const watchlist: { title: string; suggestedBy?: string }[] = [
+  { title: "27 Dresses", suggestedBy: "Russel" },
+  { title: "Crazy Rich Asians", suggestedBy: "Russel" },
+  { title: "Before Midnight", suggestedBy: "Russel" },
+  { title: "When Harry Met Sally...", suggestedBy: "Mayank" },
+  { title: "People We Meet on Vacation", suggestedBy: "Big Rom" },
+  { title: "Before Sunrise", suggestedBy: "Russel" },
+  { title: "13 Going on 30", suggestedBy: "Russel" },
+  { title: "love hypothesis", suggestedBy: "Big Rom" },
+  { title: "Before Sunset", suggestedBy: "Russel" },
+  { title: "The Last Sunrise", suggestedBy: "Reni" },
 ];
 
 const openingNight = {
@@ -67,6 +69,6 @@ export const catalog: Film[] = [
   { id: "youve-got-mail", title: "You've Got Mail", year: 1998 },
   { id: "about-time", title: "About Time", year: 2013 },
   { id: "holiday", title: "The Holiday", year: 2006 },
-  ...watchlist.map((title) => ({ id: normalizeTitle(title), title })),
+  ...watchlist.map(({ title }) => ({ id: normalizeTitle(title), title })),
   ...entries.map(({ id, title, year }) => ({ id, title, year })),
 ];

@@ -1,5 +1,5 @@
 import { movieDb, movieLists } from "@/lib/movie-db";
-import { normalizeTitle } from "@/lib/films";
+import { normalizeTitle, suggesterNameLimit } from "@/lib/films";
 export async function GET() {
   try {
     return Response.json(await movieLists(), {
@@ -24,6 +24,19 @@ export async function POST(request: Request) {
       { error: "Choose a movie from search." },
       { status: 400 },
     );
+  const name = input.suggestedBy;
+  if (
+    name != null &&
+    (typeof name !== "string" ||
+      name.trim().length > suggesterNameLimit ||
+      /[\u0000-\u001f\u007f]/u.test(name.trim()))
+  ) {
+    return Response.json(
+      { error: `Enter a name of up to ${suggesterNameLimit} characters.` },
+      { status: 400 },
+    );
+  }
+  const suggestedBy = name?.trim() || null;
   try {
     const response = await fetch(
       "https://api.themoviedb.org/3/movie/" + input.id.slice(5),
@@ -39,23 +52,31 @@ export async function POST(request: Request) {
         { error: "Choose a movie from search." },
         { status: 400 },
       );
+    const year = Number(movie.release_date?.slice(0, 4)) || null;
     await movieLists();
     const client = await movieDb().connect();
     try {
       await client.query("begin");
       await client.query("select pg_advisory_xact_lock(31012026)");
       const result = await client.query(
-        "insert into romcom_rewind_suggestions(id,title,year,title_key) select $1,$2,$3,$4 where not exists (select 1 from romcom_watchlist where title_key=$4) on conflict do nothing",
+        `insert into romcom_rewind_suggestions(id,title,year,title_key,suggested_by)
+         select $1,$2,$3,$4,$5 where not exists
+           (select 1 from romcom_watchlist where title_key=$4)
+         on conflict do nothing`,
         [
           input.id,
           movie.title,
-          Number(movie.release_date?.slice(0, 4)) || null,
+          year,
           normalizeTitle(movie.title),
+          suggestedBy,
         ],
       );
       await client.query("commit");
       return result.rowCount
-        ? Response.json({ title: movie.title }, { status: 201 })
+        ? Response.json(
+            { id: input.id, title: movie.title, year, suggestedBy },
+            { status: 201 },
+          )
         : Response.json(
             {
               error:

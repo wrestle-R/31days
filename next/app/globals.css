@@ -395,7 +395,8 @@ footer h2 {
 }
 .watchlist li,
 .search-results li,
-.saved li {
+.saved li,
+.movie-skeleton li {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -406,13 +407,39 @@ footer h2 {
     400 var(--title)/1.25 "Caveat",
     cursive;
 }
-.watchlist li span {
+.watchlist-number {
   font:
     400 var(--body)/1.45 Arial,
     sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.listed-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.movie-credit,
+.suggest-hint {
+  color: color-mix(in srgb, var(--ink) 78%, var(--paper));
+  font: 400 0.875rem/1.4 Arial, sans-serif;
+}
+.movie-credit {
+  flex-shrink: 0;
+  max-width: 38%;
+  margin-left: auto;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.suggest-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
+  gap: 16px;
 }
 .suggestions label {
   font-weight: bold;
+}
+.suggestions label span {
+  font-size: 0.875rem;
+  font-weight: normal;
 }
 .watchlist-suggest {
   margin-top: 40px;
@@ -438,14 +465,110 @@ footer h2 {
 .saved li {
   justify-content: space-between;
 }
-.suggestions small {
+.search-results small,
+.movie-year {
   margin-left: 8px;
+}
+.saved {
+  margin-block: 24px;
+  border-top: 1px solid var(--grid);
+  padding-top: 20px;
+}
+.saved h2 {
+  margin-bottom: 8px;
+}
+.saved ul {
+  margin-block: 0;
+}
+.list-error {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.suggest-status:not(:empty) {
+  margin-block: 12px;
 }
 .suggestions button {
   text-decoration: underline;
 }
 .suggestions button:disabled {
   text-decoration: none;
+}
+.movie-skeleton {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.movie-skeleton li {
+  --skeleton-delay: 0ms;
+  min-height: 43px;
+  gap: 14px;
+}
+.watchlist .movie-skeleton li {
+  min-height: 50px;
+}
+.watchlist .movie-skeleton {
+  margin-block: 1rem;
+}
+.movie-skeleton li:nth-child(3n + 2) {
+  --skeleton-delay: 85ms;
+}
+.movie-skeleton li:nth-child(3n) {
+  --skeleton-delay: 170ms;
+}
+.movie-skeleton span {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+}
+.skeleton-title {
+  width: min(48%, 15rem);
+  height: 15px;
+}
+.movie-skeleton li:nth-child(3n + 2) .skeleton-title {
+  width: min(39%, 11rem);
+}
+.movie-skeleton li:nth-child(3n) .skeleton-title {
+  width: min(44%, 13rem);
+}
+.skeleton-number {
+  width: 18px;
+  height: 12px;
+}
+.skeleton-detail {
+  width: min(24%, 6rem);
+  height: 11px;
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .movie-skeleton span::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 36%, transparent),
+      transparent
+    );
+    content: "";
+    animation: movie-skeleton-sweep 1.6s var(--skeleton-delay) linear infinite;
+  }
+}
+@keyframes movie-skeleton-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (max-width: 540px) {
+  .suggest-fields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 @media (max-width: 650px) {
   .mast {
