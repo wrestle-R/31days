@@ -6,16 +6,11 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import Image from "next/image";
 import { entries } from "@/lib/films";
 
 const stops = [1, 2, 3];
-export function Opening({
-  backgrounds,
-  clock,
-}: {
-  backgrounds: string[];
-  clock: string;
-}) {
+export function Opening() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -30,6 +25,7 @@ export function Opening({
   function open() {
     setScene(0);
     dialog.current?.showModal();
+    dialog.current?.focus({ preventScroll: true });
     setPlaying(true);
   }
   useEffect(() => {
@@ -66,6 +62,8 @@ export function Opening({
     if (scene + amount >= stops.length) close();
     else setScene(Math.max(0, scene + amount));
   }
+  const day = stops[scene];
+  const films = entries.filter((film) => film.day === day);
   return (
     <>
       <button
@@ -80,7 +78,7 @@ export function Opening({
       </button>
       <dialog
         ref={dialog}
-        className={"opening shot-" + scene}
+        className="opening"
         aria-label="31 Days opening sequence"
         onClose={() => {
           setPlaying(false);
@@ -107,50 +105,49 @@ export function Opening({
           if (Math.abs(delta) > 45) move(Math.sign(delta));
         }}
       >
-        <div key={scene} aria-hidden="true" className="scene-art">
-          <div
-            className="opening-art"
-            style={{ backgroundImage: "url(" + backgrounds[scene] + ")" }}
-          />
-        </div>
-        <div className="opening-wash" />
-        <div className="opening-top">
-          <strong>31 Days</strong>
-          <span>{clock}</span>
-        </div>
-        <div className="scene-copy" key={"copy-" + scene}>
-          <p className="kicker">The opening reel</p>
-          <h2>
-            Day <em>{stops[scene]}</em>
-          </h2>
-          <p className="titles">
-            {entries
-              .filter((f) => f.day === stops[scene])
-              .map((f) => f.title)
-              .join("  +  ")}
+        <section className="opening-card">
+          <header>
+            <span>31 Days</span>
+            <span>Day {day}</span>
+          </header>
+          <div className="opening-posters" key={day}>
+            {films.map((film) => (
+              <Image
+                key={film.id}
+                src={"/posters/" + film.id + ".webp"}
+                width={128}
+                height={192}
+                sizes="128px"
+                loading="eager"
+                alt={film.title + " theatrical poster"}
+              />
+            ))}
+          </div>
+          <p className="opening-caption">
+            {films.map((film) => film.title).join(" + ")}
           </p>
-        </div>
-        <div className="opening-controls">
-          <div className="stepper">
+          <div className="opening-actions">
+            <div>
+              <button
+                disabled={!scene}
+                aria-label="Previous day"
+                onClick={() => move(-1)}
+              >
+                <ChevronLeft size={15} />
+              </button>
+              <button aria-label="Next day" onClick={() => move(1)}>
+                <ChevronRight size={15} />
+              </button>
+            </div>
             <button
-              disabled={!scene}
-              aria-label="Previous day"
-              onClick={() => move(-1)}
+              onClick={close}
+              aria-label="Enter"
+              title="Press any key to skip"
             >
-              <ChevronLeft />
-            </button>
-            <span>0{scene + 1} / 03</span>
-            <button aria-label="Next day" onClick={() => move(1)}>
-              <ChevronRight />
+              Enter <ArrowRight size={13} />
             </button>
           </div>
-          <div className="enter-group">
-            <small>Press any key to skip</small>
-            <button className="enter" onClick={close}>
-              Enter <ArrowRight size={18} />
-            </button>
-          </div>
-        </div>
+        </section>
       </dialog>
     </>
   );

@@ -14,11 +14,11 @@ const scenes = {
   fireworks: "Fireworks light the night sky over the coastal road.",
 };
 type Scene = keyof typeof scenes;
-const reels: Record<string, Scene[]> = {
-  Night: ["fireworks", "last-train", "shore"],
-  Morning: ["blossoms", "shore", "day-train"],
-  Day: ["shore", "day-train", "blossoms"],
-  Evening: ["sunset", "autumn", "last-train"],
+const phaseScenes: Record<string, Scene> = {
+  Night: "fireworks",
+  Morning: "blossoms",
+  Day: "shore",
+  Evening: "sunset",
 };
 const minuteOfDay = () => {
   const now = new Date();
@@ -43,7 +43,7 @@ export function CoastalHero() {
   const phase = ["Night", "Morning", "Day", "Evening"][
     Math.floor((minute + 180) / 360) % 4
   ];
-  const reel = reels[phase];
+  const scene = phaseScenes[phase];
   const clock = [Math.floor(minute / 60), minute % 60]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
@@ -67,16 +67,13 @@ export function CoastalHero() {
           31 <em>Days</em>
         </h1>
         <p className="subtitle">A December of romantic comedies.</p>
-        <Opening
-          backgrounds={reel.map((name) => "/a-day/" + name + ".webp")}
-          clock={stamp}
-        />
+        <Opening />
       </div>
       <figure className="landscape">
         <div className="still">
           <Image
-            src={"/a-day/" + reel[0] + ".webp"}
-            alt={scenes[reel[0]]}
+            src={"/a-day/" + scene + ".webp"}
+            alt={scenes[scene]}
             width={1200}
             height={650}
             sizes="(max-width:600px) 92vw, 60vw"
