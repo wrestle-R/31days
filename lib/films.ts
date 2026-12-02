@@ -15,6 +15,7 @@ export const watchlist = [
 ];
 
 const openingNight = {
+  sampleReview: false,
   id: "i-love-you-man",
   title: "I Love You, Man",
   day: 1,
@@ -34,6 +35,7 @@ const sample = (
   year: number,
   day: number,
   rating: number,
+  excerpt: string,
 ) => ({
   id,
   title,
@@ -42,22 +44,86 @@ const sample = (
   rating,
   time: "",
   dateTime: "",
-  excerpt: "",
+  sampleReview: true,
+  excerpt,
   review: "",
 });
 
 // December 10 preview. The opening-night text is the original watchlog entry.
 export const entries = [
   openingNight,
-  sample("notting-hill", "Notting Hill", 1999, 2, 4),
-  sample("proposal", "The Proposal", 2009, 2, 3),
-  sample("10-things", "10 Things I Hate About You", 1999, 3, 5),
-  sample("pretty-woman", "Pretty Woman", 1990, 4, 4),
-  sample("palm-springs", "Palm Springs", 2020, 5, 4),
-  sample("love-actually", "Love Actually", 2003, 7, 3),
-  sample("youve-got-mail", "You've Got Mail", 1998, 8, 4),
-  sample("about-time", "About Time", 2013, 9, 5),
-  sample("holiday", "The Holiday", 2006, 10, 4),
+  sample(
+    "notting-hill",
+    "Notting Hill",
+    1999,
+    2,
+    4,
+    "The birthday dinner makes fame feel wonderfully beside the point.",
+  ),
+  sample(
+    "proposal",
+    "The Proposal",
+    2009,
+    2,
+    3,
+    "The Alaska family scenes give the fake engagement some much-needed warmth.",
+  ),
+  sample(
+    "10-things",
+    "10 Things I Hate About You",
+    1999,
+    3,
+    5,
+    "That stadium serenade earns every second of its ridiculous confidence.",
+  ),
+  sample(
+    "pretty-woman",
+    "Pretty Woman",
+    1990,
+    4,
+    4,
+    "The opera scene says more about Vivian than the shopping montage.",
+  ),
+  sample(
+    "palm-springs",
+    "Palm Springs",
+    2020,
+    5,
+    4,
+    "Even an endless wedding gets interesting once both guests know the trick.",
+  ),
+  sample(
+    "love-actually",
+    "Love Actually",
+    2003,
+    7,
+    3,
+    "Billy Mack and his manager sneak off with the best love story.",
+  ),
+  sample(
+    "youve-got-mail",
+    "You've Got Mail",
+    1998,
+    8,
+    4,
+    "The emails are sweet. The bookstore rivalry gives them their bite.",
+  ),
+  sample(
+    "about-time",
+    "About Time",
+    2013,
+    9,
+    5,
+    "The quiet afternoons with Dad linger longer than the big romantic gestures.",
+  ),
+  sample(
+    "holiday",
+    "The Holiday",
+    2006,
+    10,
+    4,
+    "The cottage gets the postcards, but Iris and Arthur get the heart.",
+  ),
 ];
 export const ratingKey = [
   "Technically a movie.",
@@ -66,9 +132,13 @@ export const ratingKey = [
   "A really good movie.",
   "What a movie.",
 ];
-export const programmeDays = [...new Set(entries.map(({ day }) => day))]
-  .sort((a, b) => a - b)
-  .map((day) => ({ day, films: entries.filter((film) => film.day === day) }));
+export const programmeDays = Array.from(
+  { length: Math.max(0, ...entries.map((film) => film.day)) },
+  (_, index) => ({
+    day: index + 1,
+    films: entries.filter((film) => film.day === index + 1),
+  }),
+);
 
 export const normalizeTitle = (title: string) =>
   title

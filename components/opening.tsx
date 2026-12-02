@@ -4,12 +4,14 @@ import { CirclePlay } from "lucide-react";
 import Image from "next/image";
 import { programmeDays } from "@/lib/films";
 
-// Keep the three-day opening compact, even for a day with several screenings.
-const stops = programmeDays.slice(0, 3).flatMap(({ day, films }) =>
-  Array.from({ length: Math.ceil(films.length / 2) }, (_, page) => ({
-    day,
-    films: films.slice(page * 2, page * 2 + 2),
-  })),
+const stops = programmeDays.flatMap(({ day, films }) =>
+  Array.from(
+    { length: Math.max(1, Math.ceil(films.length / 2)) },
+    (_, page) => ({
+      day,
+      films: films.slice(page * 2, page * 2 + 2),
+    }),
+  ),
 );
 export function Opening() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -48,7 +50,7 @@ export function Opening() {
     const timer = window.setTimeout(() => {
       if (scene === stops.length - 1) close();
       else setScene(scene + 1);
-    }, 3000);
+    }, 2200);
     return () => {
       document.body.style.overflow = overflow;
       window.removeEventListener("keydown", key, true);
@@ -86,9 +88,10 @@ export function Opening() {
         <section className="opening-card">
           <header>
             <span>Day {day}</span>
-            <span aria-label="Four stars">★★★★</span>
+            {films.length > 0 && <span aria-label="Four stars">★★★★</span>}
           </header>
           <div className="opening-posters" key={day}>
+            {films.length === 0 && <p>No film logged.</p>}
             {films.map((film) => (
               <Image
                 key={film.id}
@@ -101,9 +104,13 @@ export function Opening() {
               />
             ))}
           </div>
-          <p className="opening-caption">
-            {films.map((film) => film.title).join(" + ")}
-          </p>
+          {films.map((film) => (
+            <p key={film.id} className="opening-caption">
+              <strong>{film.title}</strong>
+              <br />
+              {film.excerpt}
+            </p>
+          ))}
         </section>
       </dialog>
     </>

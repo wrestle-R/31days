@@ -24,6 +24,7 @@ export default function Programme() {
                 {films.length > 1 && <small>{films.length} films</small>}
               </div>
               <div className="screenings">
+                {!films.length && <p>No film logged.</p>}
                 {films.map((film) => (
                   <article key={film.id} className="screening">
                     <Image
@@ -48,12 +49,13 @@ export default function Programme() {
                         {"☆".repeat(5 - film.rating)}
                       </span>
                     </div>
-                    {film.review && (
-                      <div className="review">
-                        <p>{film.excerpt}</p>
-                        <p>{film.review}</p>
-                      </div>
-                    )}
+                    <div className="review">
+                      <p>
+                        {film.sampleReview && <strong>Sample review · </strong>}
+                        {film.excerpt}
+                      </p>
+                      {film.review && <p>{film.review}</p>}
+                    </div>
                   </article>
                 ))}
               </div>
