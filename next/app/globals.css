@@ -301,8 +301,7 @@ footer {
 }
 .key,
 .watchlist,
-.search-results,
-.saved ul {
+.search-results {
   list-style: none;
   padding: 0;
 }
@@ -395,7 +394,6 @@ footer h2 {
 }
 .watchlist li,
 .search-results li,
-.saved li,
 .movie-skeleton li {
   display: flex;
   align-items: center;
@@ -461,24 +459,12 @@ footer h2 {
 .suggest-input input::placeholder {
   color: inherit;
 }
-.search-results li,
-.saved li {
+.search-results li {
   justify-content: space-between;
 }
 .search-results small,
 .movie-year {
   margin-left: 8px;
-}
-.saved {
-  margin-block: 24px;
-  border-top: 1px solid var(--grid);
-  padding-top: 20px;
-}
-.saved h2 {
-  margin-bottom: 8px;
-}
-.saved ul {
-  margin-block: 0;
 }
 .list-error {
   display: grid;

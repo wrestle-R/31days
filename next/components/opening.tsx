@@ -58,7 +58,11 @@ export function Opening() {
       <section className="opening-card">
         <header>
           <span>Day {day}</span>
-          {films.length > 0 && <span aria-label="Four stars">★★★★</span>}
+          {films.length === 1 && films[0].rating !== undefined && (
+            <span aria-label={films[0].rating + " out of five stars"}>
+              {"★".repeat(films[0].rating)}
+            </span>
+          )}
         </header>
         <div className="opening-posters" key={day}>
           {films.map((film) => (
