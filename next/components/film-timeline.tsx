@@ -38,10 +38,7 @@ export function FilmTimeline() {
                   </span>
                 </div>
                 <div className="review">
-                  <p>
-                    {film.sampleReview && <strong>Sample review · </strong>}
-                    {film.excerpt}
-                  </p>
+                  <p>{film.excerpt}</p>
                   {film.review && <p>{film.review}</p>}
                 </div>
               </article>

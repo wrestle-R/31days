@@ -8,11 +8,8 @@ export default function Programme() {
       <CoastalHero />
       <section className="programme" id="programme">
         <header className="section-head">
-          <div>
-            <p>As of December 10</p>
-            <h2>The programme</h2>
-          </div>
-          <span>{entries.length} films watched</span>
+          <h2>The programme</h2>
+          <span>{entries.length} {entries.length === 1 ? "film" : "films"} watched</span>
         </header>
         <FilmTimeline />
       </section>

@@ -15,7 +15,6 @@ export const watchlist = [
 ];
 
 const openingNight = {
-  sampleReview: false,
   id: "i-love-you-man",
   title: "I Love You, Man",
   day: 1,
@@ -29,102 +28,8 @@ const openingNight = {
     "The comedy gets a little cringey at times, but there's something very comforting about the whole movie. I don't know if it's a good thing or a bad thing, but no matter what Jason Segel does, he's still Marshall to me. The DUDE has mastered the art of playing lovable idiots, and I'm not complaining. something really comforting about seeing the friendship between Paul Rudd and Jason Segel",
 };
 
-const sample = (
-  id: string,
-  title: string,
-  year: number,
-  day: number,
-  rating: number,
-  excerpt: string,
-) => ({
-  id,
-  title,
-  day,
-  year,
-  rating,
-  time: "",
-  dateTime: "",
-  sampleReview: true,
-  excerpt,
-  review: "",
-});
+export const entries = [openingNight];
 
-// December 10 preview. The opening-night text is the original watchlog entry.
-export const entries = [
-  openingNight,
-  sample(
-    "notting-hill",
-    "Notting Hill",
-    1999,
-    2,
-    4,
-    "The birthday dinner makes fame feel wonderfully beside the point.",
-  ),
-  sample(
-    "proposal",
-    "The Proposal",
-    2009,
-    2,
-    3,
-    "The Alaska family scenes give the fake engagement some much-needed warmth.",
-  ),
-  sample(
-    "10-things",
-    "10 Things I Hate About You",
-    1999,
-    3,
-    5,
-    "That stadium serenade earns every second of its ridiculous confidence.",
-  ),
-  sample(
-    "pretty-woman",
-    "Pretty Woman",
-    1990,
-    4,
-    4,
-    "The opera scene says more about Vivian than the shopping montage.",
-  ),
-  sample(
-    "palm-springs",
-    "Palm Springs",
-    2020,
-    5,
-    4,
-    "Even an endless wedding gets interesting once both guests know the trick.",
-  ),
-  sample(
-    "love-actually",
-    "Love Actually",
-    2003,
-    7,
-    3,
-    "Billy Mack and his manager sneak off with the best love story.",
-  ),
-  sample(
-    "youve-got-mail",
-    "You've Got Mail",
-    1998,
-    8,
-    4,
-    "The emails are sweet. The bookstore rivalry gives them their bite.",
-  ),
-  sample(
-    "about-time",
-    "About Time",
-    2013,
-    9,
-    5,
-    "The quiet afternoons with Dad linger longer than the big romantic gestures.",
-  ),
-  sample(
-    "holiday",
-    "The Holiday",
-    2006,
-    10,
-    4,
-    "The cottage gets the postcards, but Iris and Arthur get the heart.",
-  ),
-];
 export const ratingKey = [
   "Technically a movie.",
   "A movie.",
@@ -154,6 +59,15 @@ export const catalog: Film[] = [
     year: 1995,
   },
   { id: "moonstruck", title: "Moonstruck", year: 1987 },
+  { id: "notting-hill", title: "Notting Hill", year: 1999 },
+  { id: "proposal", title: "The Proposal", year: 2009 },
+  { id: "10-things", title: "10 Things I Hate About You", year: 1999 },
+  { id: "pretty-woman", title: "Pretty Woman", year: 1990 },
+  { id: "palm-springs", title: "Palm Springs", year: 2020 },
+  { id: "love-actually", title: "Love Actually", year: 2003 },
+  { id: "youve-got-mail", title: "You've Got Mail", year: 1998 },
+  { id: "about-time", title: "About Time", year: 2013 },
+  { id: "holiday", title: "The Holiday", year: 2006 },
   ...watchlist.map((title) => ({ id: normalizeTitle(title), title })),
   ...entries.map(({ id, title, year }) => ({ id, title, year })),
 ];
