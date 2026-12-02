@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+import { StarRating } from "./star-rating";
 import { programmeDays } from "@/lib/films";
 
 const stops = programmeDays.flatMap(({ day, films }) =>
@@ -59,9 +60,7 @@ export function Opening() {
         <header>
           <span>Day {day}</span>
           {films.length === 1 && films[0].rating !== undefined && (
-            <span aria-label={films[0].rating + " out of five stars"}>
-              {"★".repeat(films[0].rating)}
-            </span>
+            <StarRating rating={films[0].rating} showEmpty={false} />
           )}
         </header>
         <div className="opening-posters" key={day}>

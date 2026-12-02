@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { StarRating } from "./star-rating";
 import { programmeDays } from "@/lib/films";
 
 export function FilmTimeline() {
@@ -29,13 +30,7 @@ export function FilmTimeline() {
                     {film.time && <> · <time dateTime={film.dateTime}>{film.time}</time></>}
                   </p>
                   <h3>{film.title}</h3>
-                  {film.rating !== undefined && <span
-                    className="stars"
-                    aria-label={film.rating + " out of five stars"}
-                  >
-                    {"★".repeat(film.rating)}
-                    {"☆".repeat(5 - film.rating)}
-                  </span>}
+                  {film.rating !== undefined && <StarRating className="stars" rating={film.rating} />}
                 </div>
                 {(film.excerpt || film.review) && <div className="review">
                   {film.excerpt && <p>{film.excerpt}</p>}

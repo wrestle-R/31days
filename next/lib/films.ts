@@ -24,13 +24,13 @@ const openingNight = {
   title: "I Love You, Man",
   day: 1,
   year: 2009,
-  rating: 4,
+  rating: 3.5,
   time: "8:45 PM",
   dateTime: "2026-12-01T20:45:00+05:30",
   excerpt:
-    "Genuinely good movie, amazingly stacked cast and such an easy watch.",
+    "Genuinely good movie, stacked cast and such an easy watch.",
   review:
-    "The comedy gets a little cringey at times, but there's something very comforting about the whole movie. I don't know if it's a good thing or a bad thing, but no matter what Jason Segel does, he's still Marshall to me. The DUDE has mastered the art of playing lovable idiots, and I'm not complaining. something really comforting about seeing the friendship between Paul Rudd and Jason Segel",
+    "The comedy gets a little cringey at times, but there's something really comforting about Paul Rudd and Jason Segel's friendship. No matter what Segel does, he's still Marshall to me. The DUDE has mastered the art of playing lovable idiots, and I'm not complaining.",
 };
 
 type Screening = Omit<typeof openingNight, "rating" | "excerpt" | "review"> &
