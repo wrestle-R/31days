@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
-import { entries, normalizeTitle, watchlist, type Film } from "@/lib/films";
+import { entries, normalizeTitle, watchlist, type Film } from "@/next/lib/films";
 
 const key = "romcom-preview-suggestions";
 const updateEvent = "romcom-suggestions";
