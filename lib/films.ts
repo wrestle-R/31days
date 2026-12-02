@@ -66,7 +66,9 @@ export const ratingKey = [
   "A really good movie.",
   "What a movie.",
 ];
-export const days = [...new Set(entries.map(({ day }) => day))];
+export const programmeDays = [...new Set(entries.map(({ day }) => day))]
+  .sort((a, b) => a - b)
+  .map((day) => ({ day, films: entries.filter((film) => film.day === day) }));
 
 export const normalizeTitle = (title: string) =>
   title

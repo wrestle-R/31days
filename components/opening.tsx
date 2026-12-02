@@ -2,9 +2,15 @@
 import { useRef, useState, useEffect } from "react";
 import { CirclePlay } from "lucide-react";
 import Image from "next/image";
-import { entries } from "@/lib/films";
+import { programmeDays } from "@/lib/films";
 
-const stops = [1, 2, 3];
+// Keep the three-day opening compact, even for a day with several screenings.
+const stops = programmeDays.slice(0, 3).flatMap(({ day, films }) =>
+  Array.from({ length: Math.ceil(films.length / 2) }, (_, page) => ({
+    day,
+    films: films.slice(page * 2, page * 2 + 2),
+  })),
+);
 export function Opening() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState(0);
@@ -49,8 +55,7 @@ export function Opening() {
       window.clearTimeout(timer);
     };
   }, [playing, scene]);
-  const day = stops[scene];
-  const films = entries.filter((film) => film.day === day);
+  const { day, films } = stops[scene];
   return (
     <>
       <button

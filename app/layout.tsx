@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeProvider } from "next-themes";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { ratingKey } from "@/lib/films";
@@ -41,7 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </ul>
             <p className="source-note">
               I love the little details in Daiki Fujita’s{" "}
-              <i>A Day — Seasons of Youth</i>. The coastal scenes here are from
+              <strong>A Day: Seasons of Youth</strong>. The coastal scenes here are from
               his site.{" "}
               <a href="https://aday.daikifujita.com/">Take the ride ↗</a>
             </p>
