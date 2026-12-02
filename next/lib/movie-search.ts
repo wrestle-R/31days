@@ -1,4 +1,4 @@
-import { catalog, normalizeTitle, type Film } from "@/lib/films";
+import { normalizeTitle, type Film } from "@/lib/films";
 
 type TmdbMovie = { id: number; title: string; release_date?: string };
 
@@ -11,8 +11,7 @@ export async function GET(request: Request) {
   if (normalized.length < 2) return Response.json({ films: [], source });
 
   if (!token) {
-    const films = catalog.filter(({ title }) => normalizeTitle(title).includes(normalized)).slice(0, 8);
-    return Response.json({ films, source });
+    return Response.json({ error: "Movie search is unavailable. Please try again." }, { status: 503 });
   }
 
   const url = new URL("https://api.themoviedb.org/3/search/movie");

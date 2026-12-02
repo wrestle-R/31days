@@ -1,141 +1,196 @@
 "use client";
-
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, Search } from "lucide-react";
-import { entries, normalizeTitle, watchlist, type Film } from "@/lib/films";
-
-const key = "romcom-preview-suggestions";
-const updateEvent = "romcom-suggestions";
-const emptyData = "[]";
-
-function subscribe(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(updateEvent, callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(updateEvent, callback);
-  };
-}
-
-function snapshot() {
-  try { return localStorage.getItem(key) ?? emptyData; }
-  catch { return emptyData; }
-}
-
-function parseFilms(data: string): Film[] {
-  try {
-    const value = JSON.parse(data);
-    return Array.isArray(value)
-      ? value.filter((film) => film && typeof film.id === "string" && typeof film.title === "string")
-      : [];
-  } catch { return []; }
-}
-
-function contains(films: (Pick<Film, "title"> & Partial<Film>)[], movie: Film) {
-  return films.some((film) => {
-    if (film.id === movie.id) return true;
-    if (film.year && movie.year && film.year !== movie.year) return false;
-    return normalizeTitle(film.title) === normalizeTitle(movie.title);
-  });
-}
-
-const listed = [...entries, ...watchlist.map((title) => ({ title }))];
-
+import { useCallback, useEffect, useState } from "react";
+import { Search } from "lucide-react";
+import { normalizeTitle, type Film } from "@/lib/films";
+type Lists = { watchlist: Film[]; suggestions: Film[]; known: string[] };
 export function MovieSuggestions() {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [lists, setLists] = useState<Lists | null>(null);
   const [input, setInput] = useState("");
+  const [search, setSearch] = useState<{
+    term: string;
+    films: Film[];
+    error?: string;
+  } | null>(null);
   const [status, setStatus] = useState("");
-  const saved = parseFilms(useSyncExternalStore(subscribe, snapshot, () => emptyData));
-  const query = normalizeTitle(input);
-  const [search, setSearch] = useState<{ term: string; films: Film[]; source?: "tmdb" | "preview"; error?: string } | null>(null);
-  const term = input.trim();
-  const canSearch = query.length >= 2;
-  const currentSearch = search?.term === term ? search : null;
-  const matches = currentSearch?.films ?? [];
-
+  const [pending, setPending] = useState(false);
+  const refresh = useCallback(async () => {
+    try {
+      const response = await fetch("/api/suggestions", { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      setLists(data);
+      setStatus("");
+    } catch {
+      setStatus("The movie lists could not be loaded. Please try again.");
+    }
+  }, []);
   useEffect(() => {
-    if (!canSearch) return;
     const controller = new AbortController();
-    const timer = window.setTimeout(async () => {
+    fetch("/api/suggestions", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Load failed");
+        setLists(await response.json());
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setStatus("The movie lists could not be loaded. Please try again.");
+      });
+    window.addEventListener("focus", refresh);
+    return () => {
+      controller.abort();
+      window.removeEventListener("focus", refresh);
+    };
+  }, [refresh]);
+  const term = input.trim();
+  useEffect(() => {
+    if (normalizeTitle(term).length < 2) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
       try {
-        const response = await fetch(`/api/movies?q=${encodeURIComponent(term)}`, { signal: controller.signal });
-        const result = await response.json();
-        if (!controller.signal.aborted) {
-          setSearch({ term, films: result.films ?? [], source: result.source, error: result.error });
-        }
+        const response = await fetch(
+          "/api/movies?q=" + encodeURIComponent(term),
+          { signal: controller.signal },
+        );
+        const data = await response.json();
+        if (!controller.signal.aborted)
+          setSearch({ term, films: data.films ?? [], error: data.error });
       } catch {
-        if (!controller.signal.aborted) setSearch({ term, films: [], error: "Movie search is unavailable. Please try again." });
+        if (!controller.signal.aborted)
+          setSearch({
+            term,
+            films: [],
+            error: "Movie search is unavailable. Please try again.",
+          });
       }
     }, 220);
-    return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [term, canSearch]);
-
-  function suggest(movie: Film) {
-    const current = parseFilms(snapshot());
-    if (contains(listed, movie) || contains(current, movie)) {
-      setStatus(`${movie.title} is already listed.`);
-      return;
-    }
-
-    save([...current, movie], `${movie.title} added to your suggestions.`);
-  }
-
-  function remove(movie: Film) {
-    const current = parseFilms(snapshot());
-    if (save(current.filter(({ id }) => id !== movie.id), `${movie.title} removed from your suggestions.`)) {
-      inputRef.current?.focus();
-    }
-  }
-
-  function save(films: Film[], message: string) {
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [term]);
+  async function suggest(film: Film) {
+    setPending(true);
     try {
-      localStorage.setItem(key, JSON.stringify(films));
-      window.dispatchEvent(new Event(updateEvent));
-      setStatus(message);
-      return true;
+      const response = await fetch("/api/suggestions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: film.id }),
+      });
+      const data = await response.json();
+      await refresh();
+      setStatus(response.ok ? film.title + " suggested." : data.error);
     } catch {
-      setStatus("Browser storage is unavailable. The change could not be saved.");
-      return false;
+      setStatus("The suggestion could not be saved. Please try again.");
+    } finally {
+      setPending(false);
     }
   }
-
+  const current = search?.term === term ? search : null;
   return (
-    <section className="suggestions" aria-label="Movie suggestions">
-      <div>
-        <label htmlFor="film">Movie title</label>
-        <div className="suggest-input">
-          <Search aria-hidden="true" size={16} />
-          <input ref={inputRef} id="film" value={input} autoComplete="off" maxLength={100} placeholder="Try Notting Hill"
-            onChange={(event) => { setInput(event.target.value); setStatus(""); }} />
-        </div>
-      </div>
-      <p className="local-note">{currentSearch?.source === "preview" && "Preview catalog. "}Suggestions are saved in this browser.</p>
-      {canSearch && (
-        <ul className="search-results" aria-label="Search results">
-          {!currentSearch ? <li>Searching for movies…</li> : currentSearch.error ? <li>{currentSearch.error}</li> : matches.length ? matches.map((movie) => {
-            const action = contains(listed, movie) ? "Already listed" : contains(saved, movie) ? "Suggested" : "Suggest";
-            return <li key={movie.id}>
-              <div>{movie.title}{movie.year && <small>{movie.year}</small>}</div>
-              <button disabled={action !== "Suggest"} onClick={() => suggest(movie)}>
-                {action} {action === "Suggest" && <ArrowUpRight data-icon="inline-end" />}
-              </button>
-            </li>;
-          }) : <li>No movies found.</li>}
-        </ul>
-      )}
-      {currentSearch?.source === "tmdb" && <p className="local-note">Movie data from <a target="_blank" rel="noopener noreferrer" href="https://www.themoviedb.org/">TMDB</a>. This product is not endorsed or certified by TMDB.</p>}
-      <p className="suggest-status" role="status" aria-live="polite">{status}</p>
-      {saved.length > 0 && (
-        <div className="saved">
-          <h2>Your suggestions</h2>
-          <ul>{saved.map((movie) => (
-            <li key={movie.id}>
-              <div>{movie.title}{typeof movie.year === "number" && <small>{movie.year}</small>}</div>
-              <button onClick={() => remove(movie)} aria-label={`Remove ${movie.title}`}>Remove</button>
+    <>
+      {lists ? (
+        <ol className="watchlist">
+          {lists.watchlist.map((film, index) => (
+            <li key={film.id}>
+              <span aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {film.title}
             </li>
-          ))}</ul>
-        </div>
+          ))}
+        </ol>
+      ) : (
+        <p>Loading the watchlist…</p>
       )}
-    </section>
+      <section
+        id="suggest"
+        className="watchlist-suggest"
+        aria-labelledby="suggest-heading"
+      >
+        <div className="subpage-intro">
+          <h2 id="suggest-heading">Suggest a film</h2>
+          <p>Tell me which movie I should watch this December.</p>
+        </div>
+        <div className="suggestions">
+          <label htmlFor="film">Movie title</label>
+          <div className="suggest-input">
+            <Search aria-hidden="true" size={16} />
+            <input
+              id="film"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              autoComplete="off"
+              maxLength={100}
+              placeholder="Try Notting Hill"
+            />
+          </div>
+          {normalizeTitle(term).length >= 2 && (
+            <ul className="search-results" aria-label="Search results">
+              {!current ? (
+                <li>Searching for movies…</li>
+              ) : current.error ? (
+                <li>{current.error}</li>
+              ) : current.films.length ? (
+                current.films.map((film) => {
+                  const key = normalizeTitle(film.title);
+                  const label = lists?.known.includes(key)
+                    ? "Already listed"
+                    : lists?.suggestions.some(
+                          (s) =>
+                            s.id === film.id || normalizeTitle(s.title) === key,
+                        )
+                      ? "Suggested"
+                      : "Suggest";
+                  return (
+                    <li key={film.id}>
+                      <div>
+                        {film.title}
+                        {film.year && <small>{film.year}</small>}
+                      </div>
+                      <button
+                        disabled={!lists || pending || label !== "Suggest"}
+                        onClick={() => suggest(film)}
+                      >
+                        {label}
+                      </button>
+                    </li>
+                  );
+                })
+              ) : (
+                <li>No movies found.</li>
+              )}
+            </ul>
+          )}
+          <p className="suggest-status" role="status">
+            {status}
+          </p>
+          {!lists && status && <button onClick={refresh}>Retry loading</button>}
+          {!!lists?.suggestions.length && (
+            <div className="saved">
+              <h2>Community suggestions</h2>
+              <ul>
+                {lists.suggestions.map((film) => (
+                  <li key={film.id}>
+                    {film.title}
+                    {film.year && <small>{film.year}</small>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <p className="local-note">
+            Movie data from{" "}
+            <a
+              href="https://www.themoviedb.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              TMDB
+            </a>
+            . This product is not endorsed or certified by TMDB.
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

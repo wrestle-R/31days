@@ -4,31 +4,23 @@ import Image from "next/image";
 import { programmeDays } from "@/lib/films";
 
 const stops = programmeDays.flatMap(({ day, films }) =>
-  Array.from(
-    { length: Math.ceil(films.length / 2) },
-    (_, page) => ({
-      day,
-      films: films.slice(page * 2, page * 2 + 2),
-    }),
-  ),
+  Array.from({ length: Math.ceil(films.length / 2) }, (_, page) => ({
+    day,
+    films: films.slice(page * 2, page * 2 + 2),
+  })),
 );
 export function Opening() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [scene, setScene] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
 
   function close() {
     dialog.current?.close();
   }
-  function open() {
-    setScene(0);
+  useEffect(() => {
+    dialog.current?.removeAttribute("open");
     dialog.current?.showModal();
     dialog.current?.focus({ preventScroll: true });
-    setPlaying(true);
-  }
-  useEffect(() => {
-    const frame = requestAnimationFrame(open);
-    return () => cancelAnimationFrame(frame);
   }, []);
   useEffect(() => {
     if (!playing) return;
@@ -53,6 +45,7 @@ export function Opening() {
   const { day, films } = stops[scene];
   return (
     <dialog
+      open
       ref={dialog}
       className="opening"
       aria-label="31 Days opening sequence"

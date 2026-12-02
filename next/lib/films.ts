@@ -7,7 +7,6 @@ export const watchlist = [
   "When Harry Met Sally...",
   "People We Meet on Vacation",
   "Before Sunrise",
-  "primetime",
   "13 Going on 30",
   "love hypothesis",
   "Before Sunset",

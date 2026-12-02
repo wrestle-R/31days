@@ -489,3 +489,7 @@ footer h2 {
     margin-left: 10px;
   }
 }
+
+html { overscroll-behavior-y: auto; overflow-x: clip; }
+.site-shell { display: flex; flex-direction: column; min-height: 100dvh; width: 100%; }
+.opening[open] { position: fixed; inset: 0; z-index: 20; }
