@@ -14,7 +14,7 @@ export function FilmTimeline() {
             {films.length > 1 && <small>{films.length} films</small>}
           </div>
           <div className="screenings">
-            {films.map((film) => (
+            {[...films].reverse().map((film) => (
               <article key={film.id} className="screening">
                 <Image
                   className="poster"
