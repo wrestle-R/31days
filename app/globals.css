@@ -95,7 +95,7 @@ small {
 }
 .wrap,
 .frame {
-  width: min(1350px, 92%);
+  width: min(56rem, 92%);
   margin-inline: auto;
 }
 .skip {
