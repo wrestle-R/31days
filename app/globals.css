@@ -202,54 +202,6 @@ nav [aria-current="page"] {
   flex-wrap: wrap;
   padding-top: 8px;
 }
-.instruments,
-.instrument {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.instruments {
-  margin-top: 24px;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.instrument strong {
-  display: block;
-}
-.reset-time {
-  text-decoration: underline;
-  padding: 0;
-}
-.dial {
-  position: relative;
-  width: 52px;
-  height: 52px;
-  touch-action: none;
-  cursor: grab;
-}
-.dial::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-.dial span {
-  position: absolute;
-  inset: 5px;
-  pointer-events: none;
-}
-.dial span::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  translate: -50% -50%;
-  background: currentColor;
-}
 .programme {
   padding: 28px 0 64px;
 }
