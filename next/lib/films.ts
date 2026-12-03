@@ -5,11 +5,11 @@ export const suggesterNameLimit = 40;
 export const watchlist: { title: string; year?: number; suggestedBy?: string }[] = [
   { title: "Crazy Rich Asians", suggestedBy: "Mayank" },
   { title: "Before Midnight", suggestedBy: "Russel" },
-  { title: "When Harry Met Sally...", suggestedBy: "Mayank" },
+  { title: "When Harry Met Sally...", suggestedBy: "Gavin" },
   { title: "People We Meet on Vacation", suggestedBy: "Big Rom" },
   { title: "Before Sunrise", suggestedBy: "Russel" },
   { title: "13 Going on 30", suggestedBy: "Russel" },
-  { title: "love hypothesis", suggestedBy: "Big Rom" },
+  { title: "love hypothesis", suggestedBy: "Gavin" },
   { title: "Before Sunset", suggestedBy: "Russel" },
   { title: "The Last Sunrise", suggestedBy: "Reni" },
   { title: "50 First Dates", year: 2004, suggestedBy: "Mayank" },
