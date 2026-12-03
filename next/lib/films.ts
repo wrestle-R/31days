@@ -60,6 +60,17 @@ export const entries: Screening[] = [
     review:
       "LOVE THIS MOVIE! I'm not sure of a lot of things in life, but God, I love Jim Carrey. A perfect movie in my opinion, with a perfect cast. The character development from pure sadness in the first act to literally Jim Carrey was wonderful. It's a rare thing to see character development in a romcom, but I loved it.",
   },
+  {
+    id: "palm-springs",
+    title: "Palm Springs",
+    day: 3,
+    year: 2020,
+    rating: 5,
+    time: "2:30 PM",
+    dateTime: "2026-12-03T14:30:00+05:30",
+    review:
+      "I loved it. The whole time-loop concept is so cool. One of the few perfect films in my book, at least. Technically a rewatch, but loved it all regardless.",
+  },
 ];
 
 export const ratingKey = [
