@@ -71,6 +71,17 @@ export const entries: Screening[] = [
     review:
       "I loved it. The whole time-loop concept is so cool. One of the few perfect films in my book, at least. Technically a rewatch, but loved it all regardless.",
   },
+  {
+    id: "50-first-dates",
+    title: "50 First Dates",
+    day: 5,
+    year: 2004,
+    rating: 3,
+    time: "3:30 PM",
+    dateTime: "2026-12-05T15:30:00+05:30",
+    review:
+      "50 First Dates has to be the most thought-provoking romcom I've seen. On one hand, I find it soo disturbing. On the other, is there a better version of life for her? idk man idk",
+  },
 ];
 
 export const ratingKey = [
