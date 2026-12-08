@@ -83,6 +83,17 @@ export const entries: Screening[] = [
       "50 First Dates has to be the most thought-provoking romcom I've seen. On one hand, I find it soo disturbing. On the other, is there a better version of life for her? idk man idk",
   },
   {
+    id: "friends-with-benefits",
+    title: "Friends with Benefits",
+    day: 8,
+    year: 2011,
+    rating: 4.5,
+    time: "8:30 PM",
+    dateTime: "2026-12-08T20:30:00+05:30",
+    review:
+      "One of the rare romcoms that I actually find funny, at least in the first act. Me likey.",
+  },
+  {
     id: "people-we-meet-on-vacation",
     title: "People We Meet on Vacation",
     day: 9,
