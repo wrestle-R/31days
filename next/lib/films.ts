@@ -79,7 +79,7 @@ export const entries: Screening[] = [
     title: "Friends with Benefits",
     day: 8,
     year: 2011,
-    rating: 4.5,
+    rating: 3.5,
     time: "8:30 PM",
     dateTime: "2026-12-08T20:30:00+05:30",
     review:
