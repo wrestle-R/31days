@@ -52,14 +52,10 @@ export function Opening() {
   }, [playing, navigate]);
   useEffect(() => {
     if (!playing || manual) return;
-    // Each poster gets a shorter hold, with a readable minimum for longer diaries.
-    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? 2400
-      : Math.max(650, 2400 * 0.65 ** scene);
     const timer = window.setTimeout(() => {
       if (scene === stops.length - 1) close();
       else setScene(scene + 1);
-    }, delay);
+    }, 750);
     return () => window.clearTimeout(timer);
   }, [playing, manual, scene]);
   const { day, film } = stops[scene];
@@ -91,7 +87,6 @@ export function Opening() {
             alt={film.title + " theatrical poster"}
           />
         </div>
-        <p className="opening-caption">{film.title}</p>
       </section>
       <button className="opening-navigation opening-next" aria-label="Next movie" onClick={() => navigate(1)} />
     </dialog>
