@@ -102,7 +102,7 @@ export const entries: Screening[] = [
     time: "8:15 PM",
     dateTime: "2026-12-09T20:15:00+05:30",
     review:
-      "Hated pretty much the entirety of this movie. “If” anyone’s actually reading these reviews, y’all probably know by now that I have next to no critical thinking when it comes to movies. I usually just classify them as good or gooder. And yet I hated this. I don’t even remember the characters’ names. I guess the only redeeming thing I can think of is that I liked the music.",
+      "Hated pretty much the entirety of this movie. “If” anyone’s actually reading these reviews, y’all probably know by now that I have next to no critical thinking when it comes to movies. I usually just classify them as good or gooder. And yet I hated this. I don’t even remember the characters’ names. I guess the only redeeming thing I can think of is that I liked the music. Also, weird ass colour grading.",
   },
 ];
 
