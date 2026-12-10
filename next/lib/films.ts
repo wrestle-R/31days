@@ -104,6 +104,17 @@ export const entries: Screening[] = [
     review:
       "Hated pretty much the entirety of this movie. “If” anyone’s actually reading these reviews, y’all probably know by now that I have next to no critical thinking when it comes to movies. I usually just classify them as good or gooder. And yet I hated this. I don’t even remember the characters’ names. I guess the only redeeming thing I can think of is that I liked the music. Also, weird ass colour grading.",
   },
+  {
+    id: "crazy-rich-asians",
+    title: "Crazy Rich Asians",
+    day: 10,
+    year: 2018,
+    rating: 4,
+    time: "9:00 PM",
+    dateTime: "2026-12-10T21:00:00+05:30",
+    review:
+      "Thoda cheesy, turns out I like that also. Wtf was that cast? Literally every famous Asian dude I have heard of or seen was in this movie.",
+  },
 ];
 
 export const ratingKey = [
