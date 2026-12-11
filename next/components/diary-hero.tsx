@@ -6,10 +6,7 @@ const milestones = new Set([1, 5, 10, 15, 20, 25, 31]);
 export function DiaryHero() {
   return (
     <section className="diary-hero" aria-labelledby="diary-title">
-      <div className="diary-hero-copy">
-        <h1 id="diary-title">31 Days</h1>
-        <p className="subtitle">A December of romantic comedies.</p>
-      </div>
+      <h1 id="diary-title" className="subtitle">A December of romantic comedies.</h1>
       <div
         className="month-scale"
         role="img"

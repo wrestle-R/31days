@@ -232,21 +232,13 @@ nav [aria-current="page"] {
   gap: 16px;
   padding-block: 24px;
 }
-.diary-hero-copy {
-  display: grid;
-  gap: 4px;
-}
-.diary-hero h1 {
-  font-size: 48px;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
 .subtitle {
   font-family: "Caveat", cursive;
 }
 .diary-hero .subtitle {
-  font-size: 22px;
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
   line-height: 1.2;
+  letter-spacing: normal;
 }
 .month-scale {
   display: grid;
@@ -698,12 +690,6 @@ footer h2 {
   .diary-hero {
     gap: 12px;
     padding-block: 18px;
-  }
-  .diary-hero h1 {
-    font-size: 44px;
-  }
-  .diary-hero .subtitle {
-    font-size: 20px;
   }
   .has-screening .month-dot {
     width: 6px;
