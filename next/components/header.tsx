@@ -3,35 +3,27 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
+import { createThemeCurtain } from "@/lib/theme-curtain";
 
 export function Header() {
   const path = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
-  const transition = useRef<ViewTransition | null>(null);
+  const curtain = useRef<ReturnType<typeof createThemeCurtain> | null>(null);
+
+  useEffect(() => () => {
+    curtain.current?.dispose();
+    curtain.current = null;
+  }, []);
 
   function toggleTheme() {
-    const root = document.documentElement;
-    const next = root.classList.contains("dark") ? "light" : "dark";
-    transition.current?.skipTransition();
-    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.dataset.themeMotion = "";
-      setTheme(next);
-      return;
+    if (!curtain.current) {
+      curtain.current = createThemeCurtain((next) => {
+        flushSync(() => setTheme(next));
+      });
     }
-    delete root.dataset.themeMotion;
-    root.dataset.themeCurtain = "";
-    const current = document.startViewTransition(() => {
-      flushSync(() => setTheme(next));
-    });
-    transition.current = current;
-    void current.finished.catch(() => {}).finally(() => {
-      if (transition.current === current) {
-        transition.current = null;
-        delete root.dataset.themeCurtain;
-      }
-    });
+    curtain.current.toggle();
   }
   return (
     <header className="mast wrap">
