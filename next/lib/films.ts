@@ -118,11 +118,11 @@ export const entries: Screening[] = [
   {
     id: "13-going-on-30",
     title: "13 Going on 30",
-    day: 12,
+    day: 11,
     year: 2004,
     rating: 4,
     time: "8:45 PM",
-    dateTime: "2026-12-12T20:45:00+05:30",
+    dateTime: "2026-12-11T20:45:00+05:30",
     review:
       "I liked this a lot. It hit a lot of nice places for me. Yeah, the whole thing gets sorta messed up the longer you think about it. Which is exactly why you don't overthink romcoms.",
   },
