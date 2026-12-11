@@ -147,7 +147,6 @@ nav,
 .subpage-intro a,
 .suggestions button,
 .colophon,
-.landscape figcaption,
 .section-head,
 .opening-card header {
   display: flex;
@@ -216,42 +215,74 @@ nav [aria-current="page"] {
   from { clip-path: inset(0 50%); }
   to { clip-path: inset(0 0); }
 }
-.hero {
+.diary-hero {
+  --timeline-rule: color-mix(in srgb, var(--ink) 23%, var(--paper));
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  align-items: center;
-  gap: clamp(16px, 3vw, 32px);
-  padding-block: 16px;
+  gap: 16px;
+  padding-block: 24px;
 }
-.hero h1 {
-  margin: 4px 0;
-  white-space: nowrap;
+.diary-hero-copy {
+  display: grid;
+  gap: 4px;
 }
-.kicker i {
-  display: none;
+.diary-hero h1 {
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 .subtitle {
   font-family: "Caveat", cursive;
 }
+.diary-hero .subtitle {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.month-scale {
+  display: grid;
+  grid-template-columns: repeat(31, minmax(0, 1fr));
+  min-height: 34px;
+  padding-inline: 5px;
+  position: relative;
+}
+.month-scale::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 9px;
+  right: 9px;
+  border-top: 1px solid var(--timeline-rule);
+}
+.month-scale > span {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+.month-dot {
+  width: 3px;
+  height: 3px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--timeline-rule);
+}
+.has-screening .month-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 1px;
+  background: var(--accent);
+}
+.month-scale small {
+  position: absolute;
+  top: 20px;
+  font-size: 10px;
+}
 .suggestions button:hover:not(:disabled) {
   text-decoration: underline;
 }
-.landscape img {
-  width: 100%;
-  height: clamp(138px, 15vw, 176px);
-  object-position: center 65%;
-  display: block;
-  object-fit: cover;
-}
-.landscape figcaption,
 .colophon,
 .section-head,
 .opening-card header {
   justify-content: space-between;
-}
-.landscape figcaption {
-  flex-wrap: wrap;
-  padding-top: 8px;
 }
 .programme {
   padding: 28px 0 64px;
@@ -609,13 +640,20 @@ footer h2 {
   nav {
     gap: 10px;
   }
-  .hero {
-    grid-template-columns: 1fr;
+  .diary-hero {
     gap: 12px;
-    padding: 12px 0;
+    padding-block: 18px;
   }
-  .landscape img {
-    height: clamp(108px, 30vw, 148px);
+  .diary-hero h1 {
+    font-size: 44px;
+  }
+  .diary-hero .subtitle {
+    font-size: 20px;
+  }
+  .has-screening .month-dot {
+    width: 6px;
+    height: 6px;
+    margin-top: 2px;
   }
   footer.wrap {
     grid-template-columns: 1fr;
