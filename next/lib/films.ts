@@ -126,6 +126,17 @@ export const entries: Screening[] = [
     review:
       "I liked this a lot. It hit a lot of nice places for me. Yeah, the whole thing gets sorta messed up the longer you think about it. Which is exactly why you don't overthink romcoms.",
   },
+  {
+    id: "10-things",
+    title: "10 Things I Hate About You",
+    day: 12,
+    year: 1999,
+    rating: 5,
+    time: "11:30 PM",
+    dateTime: "2026-12-12T23:30:00+05:30",
+    review:
+      "I loved this. Heath Ledger and Julia Stiles were so good together. The whole “Can’t Take My Eyes Off You” scene was a little cheesy and I liked it even more for that.",
+  },
 ];
 
 export const programmeDays = Array.from(
@@ -152,7 +163,6 @@ export const catalog: Film[] = [
   { id: "moonstruck", title: "Moonstruck", year: 1987 },
   { id: "notting-hill", title: "Notting Hill", year: 1999 },
   { id: "proposal", title: "The Proposal", year: 2009 },
-  { id: "10-things", title: "10 Things I Hate About You", year: 1999 },
   { id: "pretty-woman", title: "Pretty Woman", year: 1990 },
   { id: "love-actually", title: "Love Actually", year: 2003 },
   { id: "youve-got-mail", title: "You've Got Mail", year: 1998 },
