@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { MovieSuggestions } from "@/components/movie-suggestions";
 import { Underlined } from "@/components/underlined";
 
-export const metadata: Metadata = { title: "Watchlist" };
+export const metadata: Metadata = {
+  title: "Watchlist",
+  description: "See what’s on my December watchlist and suggest a romantic comedy.",
+  alternates: { canonical: "/watchlist" },
+};
 
 export default function WatchlistPage() {
   return (

@@ -10,6 +10,18 @@ import { StarGuide } from "@/components/star-guide";
 import { Header } from "@/components/header";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://31romcoms.vercel.app"),
+  openGraph: {
+    type: "website",
+    siteName: "31 Days",
+    images: [{
+      url: "/31-days.png",
+      width: 1200,
+      height: 630,
+      alt: "31 Days, a December of romantic comedies. Posters for 13 Going on 30 and Crazy Rich Asians.",
+    }],
+  },
+  twitter: { card: "summary_large_image" },
   title: { default: "31 Days", template: "%s · 31 Days" },
   description: "Russel’s December season of romantic comedies.",
 };

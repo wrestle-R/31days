@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { FilmTimeline } from "@/components/film-timeline";
 import { DiaryHero } from "@/components/diary-hero";
 import { Opening } from "@/components/opening";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Programme() {
   return (
