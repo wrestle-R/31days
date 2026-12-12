@@ -118,9 +118,9 @@ export function Opening() {
               <div className="opening-posters">
                 <Image
                   src={"/posters/" + film.id + ".webp"}
-                  width={240}
-                  height={360}
-                  sizes="240px"
+                  width={192}
+                  height={288}
+                  sizes="min(clamp(164px, 44vw, 192px), 34dvh)"
                   loading="eager"
                   fetchPriority={index < 2 ? "high" : "low"}
                   draggable={false}

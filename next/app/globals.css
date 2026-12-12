@@ -510,7 +510,7 @@ footer h2 {
 }
 .opening-card {
   display: grid;
-  width: min(240px, 55vw);
+  width: clamp(164px, min(44vw, 34dvh), 192px);
   pointer-events: none;
 }
 .opening-frame {
@@ -524,7 +524,17 @@ footer h2 {
 }
 @media (prefers-reduced-motion: no-preference) {
   .opening-frame {
-    transition: opacity 160ms cubic-bezier(0.77, 0, 0.175, 1);
+    transition: opacity 250ms ease;
+  }
+  .opening-posters {
+    transform: translateX(8%) rotate(2deg) scale(0.96);
+    transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .opening-frame:has(~ .is-active) .opening-posters {
+    transform: translateX(-8%) rotate(-2deg) scale(0.96);
+  }
+  .opening-frame.is-active .opening-posters {
+    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -572,14 +582,19 @@ footer h2 {
 .opening-next { right: 0; }
 .opening-card header {
   justify-content: space-between;
-  margin-bottom: 14px;
-  font: 700 1.625rem/1 var(--hand);
+  margin-bottom: 12px;
+  font: 700 1.5rem/1 var(--hand);
+}
+.opening-card .stars {
+  font-size: 16px;
 }
 .opening-posters {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: min(360px, 82.5vw, 62dvh);
+  width: min(100%, 34dvh);
+  margin-inline: auto;
+  aspect-ratio: 2 / 3;
 }
 .opening-posters img {
   height: 100%;
@@ -589,9 +604,6 @@ footer h2 {
   box-shadow: 0 3px 14px #10111528;
 }
 @media (max-height: 500px) {
-  .opening-card {
-    width: clamp(164px, 41.33dvh, 206px);
-  }
   .opening-card header {
     font-size: 1.375rem;
     margin-bottom: 10px;
