@@ -1,5 +1,4 @@
 import "./globals.css";
-import Image from "next/image";
 import type { Metadata } from "next";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/caveat/latin-400.css";
@@ -45,13 +44,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </a>
                   .
                 </p>
-                <details>
-                  <summary>Credits</summary>
-                  <a href="https://www.themoviedb.org/">
-                    <Image src="/logos/tmdb.svg" width={85} height={11} alt="TMDB" />
-                  </a>
-                  <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-                </details>
               </section>
             </footer>
           </ElasticScroll>

@@ -1,5 +1,5 @@
 export type Film = { id: string; title: string; year?: number | null };
-export type ListedFilm = Film & { suggestedBy: string | null };
+export type ListedFilm = Film & { suggestedBy: string | null; canEdit: boolean };
 export const suggesterNameLimit = 40;
 
 export const watchlist: { title: string; year?: number; suggestedBy?: string }[] = [

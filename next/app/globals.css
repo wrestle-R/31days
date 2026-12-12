@@ -26,7 +26,6 @@
   --muted: color-mix(in srgb, var(--ink) 70%, var(--paper));
   --rule: color-mix(in srgb, var(--accent) 38%, var(--paper));
   --pen: color-mix(in srgb, var(--accent) 80%, var(--ink));
-  --marker: #c32c32;
   --hand: "Caveat", cursive;
 }
 .dark {
@@ -34,7 +33,6 @@
   --accent: #a6bad4;
   --paper: #101115;
   --ink: #dedee3;
-  --marker: #ff7777;
   color-scheme: dark;
 }
 * {
@@ -453,51 +451,39 @@ footer h2 {
 }
 .key {
   display: grid;
-  gap: 4px;
-  font-size: clamp(1rem, 4.8vw, 1.25rem);
+  gap: 6px;
 }
-.key [role="img"] {
-  display: flex;
+.key li {
+  display: grid;
   align-items: center;
-  gap: 1em;
+  grid-template-columns: 96px auto;
+}
+.key .stars {
+  font-size: 14px;
 }
 .verdict {
+  display: flex;
+  gap: 0.42em;
+  font: 400 1.375rem/1.2 var(--hand);
+}
+.crossed {
   position: relative;
-  display: grid;
-  grid-template-columns: 3.45em 2.7em auto;
-  width: 9.25em;
-  font-weight: 900;
-  line-height: 1.4;
+  color: color-mix(in srgb, var(--ink) 40%, var(--paper));
 }
-.verdict svg {
+.crossed::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  fill: none;
-  stroke: var(--marker);
-  stroke-width: 3.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  top: 51%;
+  inset-inline: -4%;
+  height: 2px;
+  border-radius: 60%;
+  background: var(--pen);
+  transform: rotate(-6deg);
 }
-.score {
-  font: 700 1.7em/1 var(--hand);
-  color: var(--marker);
+.crossed:nth-child(even)::after {
+  transform: rotate(4deg);
 }
-.credit {
-  width: min(100%, 16rem);
-}
-.credit details {
-  color: var(--muted);
-  font-size: 0.875rem;
-  margin-top: 4px;
-}
-.credit summary {
-  width: fit-content;
-  padding-block: 10px;
-}
-.credit summary:hover, .name-toggle:hover {
+.name-toggle:hover {
   color: var(--ink);
 }
 .opening {
@@ -631,7 +617,6 @@ footer h2 {
   font-weight: 600;
 }
 .watchlist li,
-.search-results li,
 .movie-skeleton li {
   display: flex;
   align-items: center;
@@ -647,7 +632,7 @@ footer h2 {
 .listed-title {
   font: 700 1.625rem/1.2 var(--hand);
 }
-.listed-title, .movie-credit, .search-results li > div {
+.listed-title, .movie-credit, .result > span:first-child {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -661,6 +646,53 @@ footer h2 {
   margin-left: auto;
   text-align: right;
 }
+.edit-credit, .credit-form button, .result-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--pen);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.edit-credit svg {
+  flex: none;
+}
+.edit-credit:hover, .credit-form button:hover {
+  color: var(--ink);
+}
+.credit-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-left: auto;
+  width: min(60%, 25rem);
+}
+.credit-form button[type="button"] {
+  color: var(--muted);
+}
+.credit-form small {
+  flex-basis: 100%;
+}
+.credit-form .suggest-input {
+  flex: 1 0 8rem;
+  font: 700 1.25rem/1 var(--hand);
+  padding-inline: 12px;
+  gap: 8px;
+}
+.credit-form .suggest-input input {
+  font: 400 1rem/1.5 "DM Sans Variable", sans-serif;
+  padding: 9px 0;
+}
+.watchlist li:has(.credit-form) {
+  flex-wrap: wrap;
+}
+.watchlist li:has(.edit-credit) {
+  padding-block: 3px;
+}
 .watchlist-suggest {
   margin-top: 36px;
   scroll-margin-top: 24px;
@@ -669,7 +701,11 @@ footer h2 {
   display: flex;
   align-items: center;
 }
+.name-toggle[hidden] {
+  display: none;
+}
 .suggest-heading {
+  min-height: 44px;
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 10px;
@@ -677,17 +713,8 @@ footer h2 {
 .suggest-heading label {
   cursor: text;
 }
-.suggest-heading svg, .suggest-input svg {
+.suggest-input svg {
   flex: none;
-}
-.suggest-heading h2 svg {
-  width: 76px;
-  margin: 0 0 -18px 12px;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
 }
 .name-toggle {
   gap: 5px;
@@ -730,10 +757,36 @@ footer h2 {
   outline: none;
 }
 .search-results {
-  margin-top: 16px;
+  margin-top: 8px;
+  max-height: min(19rem, 46dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
 }
-.search-results li {
+.result {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 1px 16px;
+  font: 700 1.375rem/1.2 var(--hand);
+  border-radius: 8px;
+}
+.result:focus-visible {
+  outline-offset: -2px;
+}
+.result-action {
+  flex: none;
+  font-family: "DM Sans Variable", sans-serif;
+}
+.result:disabled, .result:disabled .result-action {
+  color: var(--muted);
+}
+.result:hover:enabled, .result:focus-visible {
+  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
 }
 .search-results small, .movie-year {
   margin-left: 8px;
@@ -743,25 +796,15 @@ footer h2 {
   justify-items: start;
   gap: 8px;
 }
-.suggest-status:not(:empty) {
-  margin-top: 18px;
-}
-.suggestions button {
-  flex: none;
+.list-error button {
+  padding: 0;
   min-height: 44px;
-  padding-inline: 12px;
-  color: var(--paper);
-  background: var(--ink);
-  border-radius: 6px;
-  font-size: 0.875rem;
-  font-weight: 550;
+  text-decoration: underline;
 }
-.suggestions button:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--ink) 80%, var(--accent));
-}
-.suggestions button:disabled {
-  background: transparent;
+.suggest-status:not(:empty), .search-results li:not(:has(button)) {
+  padding: 12px 0;
   color: var(--muted);
+  font-size: 0.9375rem;
 }
 .movie-skeleton {
   margin: 0;
@@ -837,8 +880,14 @@ footer h2 {
   .suggest-heading h2 {
     font-size: clamp(1.625rem, 7.5vw, 2rem);
   }
-  .suggest-heading h2 svg {
-    display: none;
+  .name-toggle {
+    font-size: 0.8125rem;
+  }
+  .result {
+    padding-inline: 8px;
+  }
+  .edit-credit {
+    font-size: 0.8125rem;
   }
 }
 @media (max-width: 650px) {
@@ -926,7 +975,10 @@ footer h2 {
     height: 41px;
     font-size: 1.3125rem;
   }
-  .watchlist li, .search-results li {
+  .credit-form {
+    width: 100%;
+  }
+  .watchlist li {
     gap: 10px;
   }
   .listed-title {

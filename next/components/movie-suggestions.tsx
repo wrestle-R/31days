@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Minus, Plus, Search } from "lucide-react";
+import { Check, Minus, Plus, Search } from "lucide-react";
+import { SuggestionCredit } from "./suggestion-credit";
 import {
   normalizeTitle,
   suggesterNameLimit,
@@ -114,7 +115,13 @@ export function MovieSuggestions() {
             known: [...previous.known, data.id],
           },
         );
+        setInput("");
+        setSearch(null);
+        setName(null);
         setStatus(data.title + " added to the watchlist.");
+        requestAnimationFrame(() => {
+          document.getElementById(`film-${data.id}`)?.querySelector("button")?.focus();
+        });
       } else {
         setStatus(data.error);
       }
@@ -133,20 +140,26 @@ export function MovieSuggestions() {
       {lists ? (
         <ol className="watchlist">
           {lists.watchlist.map((film, index) => (
-            <li key={film.id}>
+            <li key={film.id} id={`film-${film.id}`}>
               <span className="watchlist-number" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="listed-title">
                 {film.title}{film.year && <small className="movie-year">{film.year}</small>}
               </span>
-              {film.suggestedBy && (
-                <small className="movie-credit">
-                  {film.suggestedBy === "Russel"
-                    ? "Someone told me"
-                    : `By ${film.suggestedBy}`}
-                </small>
-              )}
+              <SuggestionCredit
+                film={film}
+                onSave={(suggestedBy) => {
+                  setStatus("");
+                  listRequest.current?.abort();
+                  setLists((current) => current && ({
+                    ...current,
+                    watchlist: current.watchlist.map((item) =>
+                      item.id === film.id ? { ...item, suggestedBy } : item
+                    ),
+                  }));
+                }}
+              />
             </li>
           ))}
         </ol>
@@ -175,19 +188,18 @@ export function MovieSuggestions() {
         <div className="suggest-heading">
           <h2 id="suggest-heading">
             <label htmlFor="film">Suggest a film</label>
-            <svg aria-hidden="true" viewBox="0 0 90 44">
-              <path d="M3 12C26 4 47 10 48 20C49 30 34 31 36 20S70 6 84 40M72 35L84 41L87 28" />
-            </svg>
           </h2>
           <button
             type="button"
             className="name-toggle"
+            hidden={!input && !showName}
+            disabled={pending !== null}
             aria-expanded={showName}
             aria-controls="name-field"
             onClick={() => setName(showName ? null : "")}
           >
             {showName ? <Minus size={16} /> : <Plus size={16} />}
-            {showName ? "Remove name" : "Add your name"}
+            {showName ? "Remove name" : "Include my name"}
           </button>
         </div>
         <div className="suggestions">
@@ -195,6 +207,7 @@ export function MovieSuggestions() {
             <div className="suggest-input">
               <Search aria-hidden="true" size={19} />
               <input
+                readOnly={pending !== null}
                 id="film"
                 type="search"
                 aria-label="Suggest a film by title"
@@ -212,6 +225,7 @@ export function MovieSuggestions() {
                 <div className="suggest-input">
                   <label htmlFor="suggester">By</label>
                   <input
+                    readOnly={pending !== null}
                     id="suggester"
                     aria-label="By (your public name)"
                     value={name}
@@ -230,27 +244,34 @@ export function MovieSuggestions() {
             </div>
           )}
           {searching && current && (
-            <ul className="search-results" aria-label="Search results">
+            <ul className="search-results" aria-label="Search results" data-scrollable>
               {current.error ? (
                 <li>{current.error}</li>
               ) : current.films.length ? (
                 current.films.map((film) => {
                   const key = normalizeTitle(film.title);
-                  const label = lists?.known.includes(key)
-                    ? "Already listed"
-                    : "Add to watchlist";
+                  const listed = lists?.known.includes(key);
+                  const saving = pending === film.id;
                   return (
                     <li key={film.id}>
-                      <div>
-                        {film.title}
-                        {film.year && <small>{film.year}</small>}
-                      </div>
                       <button
                         type="button"
-                        disabled={!lists || pending !== null || label !== "Add to watchlist"}
+                        className="result"
+                        aria-label={`${listed ? "Already listed" : "Add to watchlist"}, ${film.title} ${film.year ?? ""}`}
+                        disabled={!lists || pending !== null || listed}
                         onClick={() => suggest(film)}
                       >
-                        {pending === film.id ? "Saving…" : label}
+                        <span>
+                          {film.title}
+                          {film.year && <small>{film.year}</small>}
+                        </span>
+                        <span className="result-action">
+                          {saving ? "Saving…" : listed ? (
+                            <><Check size={16} /> Listed</>
+                          ) : (
+                            <><Plus size={17} /> Add</>
+                          )}
+                        </span>
                       </button>
                     </li>
                   );

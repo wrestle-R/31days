@@ -11,7 +11,7 @@ export function movieDb() {
   }));
 }
 // Watched entries take precedence over watchlist additions.
-export async function movieLists() {
+export async function movieLists(editorHash: string) {
   const client = await movieDb().connect();
   try {
     await client.query("begin");
@@ -48,8 +48,12 @@ export async function movieLists() {
       ],
     );
     const films = await client.query<ListedFilm>(
-      `select title_key as id,title,year,suggested_by as "suggestedBy"
+      `select title_key as id,title,year,
+              case when editor_hash is null and suggested_by = 'Russel'
+                   then null else suggested_by end as "suggestedBy",
+              coalesce(editor_hash = $1, false) as "canEdit"
        from romcom_watchlist where state='watchlist' order by created_at,title`,
+      [editorHash],
     );
     const known = await client.query<{ title_key: string }>(
       "select title_key from romcom_watchlist",
