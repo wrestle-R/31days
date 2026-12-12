@@ -123,7 +123,7 @@ export const entries: Screening[] = [
     title: "10 Things I Hate About You",
     day: 12,
     year: 1999,
-    rating: 5,
+    rating: 4.5,
     time: "11:30 PM",
     dateTime: "2026-12-12T23:30:00+05:30",
     review:
