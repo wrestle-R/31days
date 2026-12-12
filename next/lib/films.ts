@@ -128,13 +128,6 @@ export const entries: Screening[] = [
   },
 ];
 
-export const ratingKey = [
-  "Technically a movie.",
-  "A movie.",
-  "A good movie.",
-  "A really good movie.",
-  "What a movie.",
-];
 export const programmeDays = Array.from(
   { length: Math.max(0, ...entries.map((film) => film.day)) },
   (_, index) => ({

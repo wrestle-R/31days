@@ -1,4 +1,5 @@
 "use client";
+import { Bookmark } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,6 +37,7 @@ export function Header() {
           href="/watchlist"
           aria-current={path === "/watchlist" ? "page" : undefined}
         >
+          <Bookmark size={17} strokeWidth={1.8} aria-hidden="true" />
           Watchlist
         </Link>
       </nav>

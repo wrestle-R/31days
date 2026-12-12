@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Search } from "lucide-react";
+import { Minus, Plus, Search } from "lucide-react";
 import {
   normalizeTitle,
   suggesterNameLimit,
@@ -34,7 +34,8 @@ export function MovieSuggestions() {
   const [listError, setListError] = useState(false);
   const listRequest = useRef<AbortController | null>(null);
   const [input, setInput] = useState("");
-  const [name, setName] = useState("");
+  const [name, setName] = useState<string | null>(null);
+  const showName = name !== null;
   const [search, setSearch] = useState<{
     term: string;
     films: Film[];
@@ -102,7 +103,7 @@ export function MovieSuggestions() {
       const response = await fetch("/api/suggestions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: film.id, suggestedBy: name }),
+        body: JSON.stringify({ id: film.id, suggestedBy: name ?? "" }),
       });
       const data = await response.json();
       if (response.ok) {
@@ -171,44 +172,56 @@ export function MovieSuggestions() {
         className="watchlist-suggest"
         aria-labelledby="suggest-heading"
       >
-        <div className="subpage-intro">
-          <h2 id="suggest-heading">Suggest a film</h2>
-          <p>Tell me which movie I should watch this December.</p>
+        <div className="suggest-heading">
+          <h2 id="suggest-heading">
+            <label htmlFor="film">Suggest a film</label>
+            <svg aria-hidden="true" viewBox="0 0 90 44">
+              <path d="M3 12C26 4 47 10 48 20C49 30 34 31 36 20S70 6 84 40M72 35L84 41L87 28" />
+            </svg>
+          </h2>
+          <button
+            type="button"
+            className="name-toggle"
+            aria-expanded={showName}
+            aria-controls="name-field"
+            onClick={() => setName(showName ? null : "")}
+          >
+            {showName ? <Minus size={16} /> : <Plus size={16} />}
+            {showName ? "Remove name" : "Add your name"}
+          </button>
         </div>
         <div className="suggestions">
           <div className="suggest-fields">
-            <div>
-              <label htmlFor="film">Movie title</label>
-              <div className="suggest-input">
-                <Search aria-hidden="true" size={16} />
-                <input
-                  id="film"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  autoComplete="off"
-                  maxLength={100}
-                  placeholder="Try Notting Hill"
-                />
-              </div>
+            <div className="suggest-input">
+              <Search aria-hidden="true" size={19} />
+              <input
+                id="film"
+                type="search"
+                aria-label="Suggest a film by title"
+                value={input}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  setStatus("");
+                }}
+                autoComplete="off"
+                maxLength={100}
+              />
             </div>
-            <div>
-              <label htmlFor="suggester">
-                Your name <span>(optional)</span>
-              </label>
-              <div className="suggest-input">
-                <input
-                  id="suggester"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  autoComplete="nickname"
-                  placeholder="Anonymous"
-                  maxLength={suggesterNameLimit}
-                  aria-describedby="suggester-hint"
-                />
-              </div>
-              <p id="suggester-hint" className="suggest-hint">
-                Your name appears with your suggestion.
-              </p>
+            <div className="name-field" id="name-field" hidden={!showName}>
+              {showName && (
+                <div className="suggest-input">
+                  <label htmlFor="suggester">By</label>
+                  <input
+                    id="suggester"
+                    aria-label="By (your public name)"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoComplete="nickname"
+                    autoFocus
+                    maxLength={suggesterNameLimit}
+                  />
+                </div>
+              )}
             </div>
           </div>
           {searching && !current && (
@@ -249,17 +262,6 @@ export function MovieSuggestions() {
           )}
           <p className="suggest-status" role="status">
             {status}
-          </p>
-          <p className="local-note">
-            Movie data from{" "}
-            <a
-              href="https://www.themoviedb.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              TMDB
-            </a>
-            . This product is not endorsed or certified by TMDB.
           </p>
         </div>
       </section>

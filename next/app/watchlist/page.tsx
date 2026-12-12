@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MovieSuggestions } from "@/components/movie-suggestions";
+import { Underlined } from "@/components/underlined";
 
 export const metadata: Metadata = { title: "Watchlist" };
 
@@ -7,12 +8,9 @@ export default function WatchlistPage() {
   return (
     <main id="main" tabIndex={-1} className="frame subpage">
       <div className="subpage-intro">
-        <p className="session">
-          <span aria-hidden="true" />
-          December 2026
-        </p>
+        <p className="session">December 2026</p>
         <h1>
-          The <em>watchlist.</em>
+          The <Underlined>watchlist.</Underlined>
         </h1>
         <p>Films I might get to this month.</p>
       </div>

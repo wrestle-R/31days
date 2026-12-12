@@ -1,12 +1,14 @@
 import "./globals.css";
+import Image from "next/image";
 import type { Metadata } from "next";
+import "@fontsource-variable/dm-sans";
 import "@fontsource/caveat/latin-400.css";
 import "@fontsource/caveat/latin-700.css";
 import { ThemeProvider } from "next-themes";
 
 import { ElasticScroll } from "@/components/elastic-scroll";
+import { StarGuide } from "@/components/star-guide";
 import { Header } from "@/components/header";
-import { ratingKey } from "@/lib/films";
 
 export const metadata: Metadata = {
   title: { default: "31 Days", template: "%s · 31 Days" },
@@ -29,22 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Header />
             {children}
             <footer className="wrap">
-              <section>
-                <h2>The star guide</h2>
-                <ul className="key">
-                  {[...ratingKey].reverse().map((meaning, i) => (
-                    <li key={meaning}>
-                      <span
-                        className="stars"
-                        aria-label={String(5 - i) + " stars"}
-                      >
-                        {"★".repeat(5 - i)}
-                      </span>
-                      {meaning}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <StarGuide />
               <section className="credit">
                 <h2>About 31 Days</h2>
                 <p>
@@ -58,6 +45,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </a>
                   .
                 </p>
+                <details>
+                  <summary>Credits</summary>
+                  <a href="https://www.themoviedb.org/">
+                    <Image src="/logos/tmdb.svg" width={85} height={11} alt="TMDB" />
+                  </a>
+                  <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+                </details>
               </section>
             </footer>
           </ElasticScroll>
