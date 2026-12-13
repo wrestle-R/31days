@@ -137,6 +137,17 @@ export const entries: Screening[] = [
     review:
       "I loved this. Heath Ledger and Julia Stiles were so good together. The whole “Can’t Take My Eyes Off You” scene was a little cheesy and I liked it even more for that.",
   },
+  {
+    id: "40-year-old-virgin",
+    title: "The 40 Year-Old Virgin",
+    day: 13,
+    year: 2005,
+    rating: 4,
+    time: "11:00 AM",
+    dateTime: "2026-12-13T11:00:00+05:30",
+    review:
+      "Ridiculously stacked cast. Really funny and surprisingly wholesome considering the premise. Steve Carell playing an awkward dude will never not be funny to me. Also, I'm starting to realise how much I enjoy Paul Rudd in literally anything.",
+  },
 ];
 
 export const programmeDays = Array.from(
