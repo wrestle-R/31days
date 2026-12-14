@@ -3,20 +3,12 @@ export type ListedFilm = Film & { suggestedBy: string | null; canEdit: boolean }
 export const suggesterNameLimit = 40;
 
 export const watchlist: { title: string; year?: number; suggestedBy?: string }[] = [
-  { title: "Crazy Rich Asians", suggestedBy: "Mayank" },
   { title: "Before Midnight", suggestedBy: "Russel" },
   { title: "When Harry Met Sally...", suggestedBy: "Gavin" },
-  { title: "People We Meet on Vacation", suggestedBy: "Big Rom" },
   { title: "Before Sunrise", suggestedBy: "Russel" },
-  { title: "13 Going on 30", suggestedBy: "Russel" },
   { title: "love hypothesis", suggestedBy: "Gavin" },
   { title: "Before Sunset", suggestedBy: "Russel" },
-  { title: "The Last Sunrise", suggestedBy: "Reni" },
-  { title: "50 First Dates", year: 2004, suggestedBy: "Mayank" },
-  { title: "The 40 Year-Old Virgin", year: 2005, suggestedBy: "Mayank" },
   { title: "Crazy, Stupid, Love.", year: 2011, suggestedBy: "Mayank & Reni" },
-  { title: "Palm Springs", year: 2020, suggestedBy: "Mayank" },
-  { title: "Yes Man", year: 2008, suggestedBy: "Mayank" },
 ];
 
 const openingNight = {
@@ -147,6 +139,17 @@ export const entries: Screening[] = [
     dateTime: "2026-12-13T11:00:00+05:30",
     review:
       "Ridiculously stacked cast. Really funny and surprisingly wholesome considering the premise. Steve Carell playing an awkward dude will never not be funny to me. Also, I'm starting to realise how much I enjoy Paul Rudd in literally anything.",
+  },
+  {
+    id: "the-last-sunrise",
+    title: "The Last Sunrise",
+    day: 14,
+    year: 2026,
+    rating: 4,
+    time: "8:30 PM",
+    dateTime: "2026-12-14T20:30:00+05:30",
+    review:
+      "Went into this pretty closed-minded about newer movies. For some reason the colouring looks soo off to me. But I loved it. I don't think this falls in the same category as romcoms, but good. Love the music.",
   },
 ];
 
