@@ -46,13 +46,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <section className="credit">
                 <h2>About 31 Days</h2>
                 <p>
-                  A December watchlog by{" "}
+                  To read more stuff written by Russel,{" "}
                   <a
-                    href="https://russel.is-a.dev/"
+                    href="https://blogs.russel.is-a.dev/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Russel
+                    visit my blog
                   </a>
                   .
                 </p>
