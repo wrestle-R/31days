@@ -151,6 +151,17 @@ export const entries: Screening[] = [
     review:
       "Went into this pretty closed-minded about newer movies. For some reason the colouring looks soo off to me. But I loved it. I don't think this falls in the same category as romcoms, but good. Love the music.",
   },
+  {
+    id: "the-map-of-tiny-perfect-things",
+    title: "The Map of Tiny Perfect Things",
+    day: 15,
+    year: 2021,
+    rating: 5,
+    time: "8:00 PM",
+    dateTime: "2026-12-15T20:00:00+05:30",
+    review:
+      "A 10/10 movie in my books. If you liked Palm Springs, this is a must-watch. I genuinely love this.",
+  },
 ];
 
 export const programmeDays = Array.from(
