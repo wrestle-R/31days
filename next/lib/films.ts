@@ -162,6 +162,17 @@ export const entries: Screening[] = [
     review:
       "A 10/10 movie in my books. If you liked Palm Springs, this is a must-watch. I genuinely love this.",
   },
+  {
+    id: "proposal",
+    title: "The Proposal",
+    day: 17,
+    year: 2009,
+    rating: 4,
+    time: "1:30 PM",
+    dateTime: "2026-12-17T13:30:00+05:30",
+    review:
+      "Loved it. It's quite funny, and Ryan Reynolds is amazing. Thoda cliché in places, but I had a good time with this one.",
+  },
 ];
 
 export const programmeDays = Array.from(
