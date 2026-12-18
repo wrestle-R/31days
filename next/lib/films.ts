@@ -173,6 +173,17 @@ export const entries: Screening[] = [
     review:
       "Loved it. It's quite funny, and Ryan Reynolds is amazing. Thoda cliché in places, but I had a good time with this one.",
   },
+  {
+    id: "the-life-list",
+    title: "The Life List",
+    day: 18,
+    year: 2025,
+    rating: 2,
+    time: "2:00 PM",
+    dateTime: "2026-12-18T14:00:00+05:30",
+    review:
+      "The two stars are for the first part of the movie and the overall concept. I liked both. But I've never seen a movie where the two leads are such unlikable twits while everyone around them seems like a decent human being. Wouldn't recommend this to anyone.",
+  },
 ];
 
 export const programmeDays = Array.from(
