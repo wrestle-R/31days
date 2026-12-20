@@ -184,6 +184,17 @@ export const entries: Screening[] = [
     review:
       "The two stars are for the first part of the movie and the overall concept. I liked both. But I've never seen a movie where the two leads are such unlikable twits while everyone around them seems like a decent human being. Wouldn't recommend this to anyone.",
   },
+  {
+    id: "notting-hill",
+    title: "Notting Hill",
+    day: 20,
+    year: 1999,
+    rating: 4.5,
+    time: "3:30 PM",
+    dateTime: "2026-12-20T15:30:00+05:30",
+    review:
+      "World class movie, absolutely loved it, and his friends seem like such a nice bunch of dudes to chill with.",
+  },
 ];
 
 export const programmeDays = Array.from(
@@ -208,7 +219,6 @@ export const catalog: Film[] = [
     year: 1995,
   },
   { id: "moonstruck", title: "Moonstruck", year: 1987 },
-  { id: "notting-hill", title: "Notting Hill", year: 1999 },
   { id: "proposal", title: "The Proposal", year: 2009 },
   { id: "pretty-woman", title: "Pretty Woman", year: 1990 },
   { id: "love-actually", title: "Love Actually", year: 2003 },
