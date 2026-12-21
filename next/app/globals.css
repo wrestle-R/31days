@@ -435,6 +435,44 @@ nav a:hover, .theme:hover, .credit a:hover {
 .review p + p {
   margin-top: 10px;
 }
+[data-accent="green"],
+.screening-day:has([data-accent="green"]) .day-heading {
+  --accent: #248358;
+  --pen: var(--accent);
+}
+.dark [data-accent="green"],
+.dark .screening-day:has([data-accent="green"]) .day-heading {
+  --accent: #75dda4;
+}
+[data-accent="green"] .film-title h3,
+[data-accent="green"] header,
+.screening-day:has([data-accent="green"]) .day-heading time {
+  color: color-mix(in srgb, var(--accent) 77%, var(--ink));
+}
+.spoiler {
+  display: block;
+  margin-top: 8px;
+  padding: 0;
+  text-align: left;
+  text-wrap: balance;
+}
+.spoiler span {
+  display: block;
+}
+.spoiler[aria-expanded="false"] > span {
+  filter: blur(5px);
+  user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spoiler > span {
+    transition: filter 160ms ease-out;
+  }
+}
+.spoiler-note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
 footer.wrap {
   margin-top: auto;
   display: grid;

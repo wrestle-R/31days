@@ -1,5 +1,6 @@
 import { Clock3 } from "lucide-react";
 import Image from "next/image";
+import { Spoiler } from "./spoiler";
 import { StarRating } from "./star-rating";
 import { programmeDays } from "@/lib/films";
 
@@ -19,7 +20,7 @@ export function FilmTimeline() {
           </div>
           <div className="screenings">
             {[...films].reverse().map((film) => (
-              <article key={film.id} className="screening">
+              <article key={film.id} className="screening" data-accent={film.accent}>
                 <div className="print">
                   <Image
                     className="poster"
@@ -45,10 +46,11 @@ export function FilmTimeline() {
                     )}
                   </div>
                 </div>
-                {(film.excerpt || film.review) && (
+                {(film.excerpt || film.review || film.spoiler) && (
                   <div className="review">
                     {film.excerpt && <p>{film.excerpt}</p>}
                     {film.review && <p>{film.review}</p>}
+                    {film.spoiler && <Spoiler {...film.spoiler} />}
                   </div>
                 )}
               </article>

@@ -26,7 +26,10 @@ const openingNight = {
 };
 
 type Screening = Omit<typeof openingNight, "rating" | "excerpt" | "review"> &
-  Partial<Pick<typeof openingNight, "rating" | "excerpt" | "review">>;
+  Partial<Pick<typeof openingNight, "rating" | "excerpt" | "review">> & {
+    spoiler?: { text: string; note: string };
+    accent?: "green";
+  };
 
 export const entries: Screening[] = [
   openingNight,
@@ -194,6 +197,21 @@ export const entries: Screening[] = [
     dateTime: "2026-12-20T15:30:00+05:30",
     review:
       "World class movie, absolutely loved it, and his friends seem like such a nice bunch of dudes to chill with.",
+  },
+  {
+    id: "avengers-doomsday",
+    title: "Avengers: Doomsday",
+    day: 21,
+    year: 2026,
+    rating: 3,
+    time: "11:00 AM",
+    dateTime: "2026-12-21T11:00:00+05:30",
+    accent: "green",
+    review: "Not really a romcom, but I watched it today, so here we are.",
+    spoiler: {
+      text: "It really was life-draining. I'd sum it up with the triple D's. Doom, Despair, Desolation.",
+      note: "These aren't even spoilers, but I know how seriously people take these Marvel movies.",
+    },
   },
 ];
 

@@ -108,6 +108,7 @@ export function Opening() {
           return (
             <div
               key={film.dateTime}
+              data-accent={film.accent}
               className={`opening-frame${active ? " is-active" : ""}`}
               aria-hidden={!active}
             >
