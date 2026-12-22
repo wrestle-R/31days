@@ -222,7 +222,7 @@ export const entries: Screening[] = [
     time: "1:00 PM",
     dateTime: "2026-12-22T13:00:00+05:30",
     review:
-      "I liked it, but I kept thinking it was building up to something. Then it ended without much of a payoff. Pretty mid overall.",
+      "Not really a romcom. I liked it, but I kept thinking it was building up to something. Then it ended without much of a payoff. Pretty mid overall.",
   },
 ];
 
