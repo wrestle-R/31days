@@ -224,6 +224,17 @@ export const entries: Screening[] = [
     review:
       "Not really a romcom. I liked it, but I kept thinking it was building up to something. Then it ended without much of a payoff. Pretty mid overall.",
   },
+  {
+    id: "the-uprising",
+    title: "The Uprising",
+    day: 23,
+    year: 2026,
+    rating: 3.5,
+    time: "8:00 PM",
+    dateTime: "2026-12-23T20:00:00+05:30",
+    review:
+      "Not really a romcom either. I liked this one. Wouldn't call it amazing, but three and a half feels about right.",
+  },
 ];
 
 export const programmeDays = Array.from(
