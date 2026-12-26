@@ -4,7 +4,6 @@ export const suggesterNameLimit = 40;
 
 export const watchlist: { title: string; year?: number; suggestedBy?: string }[] = [
   { title: "Before Midnight", suggestedBy: "Russel" },
-  { title: "When Harry Met Sally...", suggestedBy: "Gavin" },
   { title: "Before Sunrise", suggestedBy: "Russel" },
   { title: "love hypothesis", suggestedBy: "Gavin" },
   { title: "Before Sunset", suggestedBy: "Russel" },
@@ -234,6 +233,17 @@ export const entries: Screening[] = [
     dateTime: "2026-12-23T20:00:00+05:30",
     review:
       "Not really a romcom either. I liked this one. Wouldn't call it amazing, but three and a half feels about right.",
+  },
+  {
+    id: "when-harry-met-sally",
+    title: "When Harry Met Sally...",
+    day: 26,
+    year: 1989,
+    rating: 4,
+    time: "12:00 PM",
+    dateTime: "2026-12-26T12:00:00+05:30",
+    review:
+      "Liked it for the most part. Their whole dynamic felt wasted on a relationship tbh. Maybe an unpopular opinion, but I think they were better off as friends.",
   },
 ];
 
